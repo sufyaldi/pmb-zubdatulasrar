@@ -1,0 +1,239 @@
+<!-- ============ PSB ZUBDATUL ASRAR — PORTAL PENDAFTAR (Embed Code, halaman /portal) ============ -->
+<!-- Isi API_URL di bagian script paling bawah dengan URL Web App Google Apps Script (/exec) -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+.zo,.zo *{box-sizing:border-box}
+.zo{--g:#0e5a32;--g2:#08391f;--g3:#e8f3ec;--gold:#e2b33c;--ink:#14231a;--mut:#5b6b61;--line:#dbe6de;--err:#b42318;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);line-height:1.55;background:#f4f9f5;min-height:70vh;padding-bottom:70px}
+.zo a{text-decoration:none!important}
+.zo-head{background:linear-gradient(135deg,#0a4527,#0e5a32 50%,#08391f);color:#fff;padding:44px 20px 96px;text-align:center}
+.zo-kick{font-size:12.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+.zo-head h1{font-size:clamp(24px,3.6vw,34px);font-weight:800;margin:6px 0;color:#fff}
+.zo-head p{color:rgba(255,255,255,.85);margin:0}
+.zo-wrap{max-width:900px;margin:-66px auto 0;padding:0 20px}
+.zo-card{background:#fff;border-radius:20px;box-shadow:0 12px 32px rgba(8,57,31,.08);padding:30px;margin-bottom:18px}
+.zo-login{max-width:460px;margin:0 auto}
+.zo-login h2{font-size:22px;font-weight:800;margin:0 0 4px;text-align:center}
+.zo-login .sub{text-align:center;color:var(--mut);margin:0 0 22px;font-size:14.5px}
+.zo label{display:block;font-size:13.5px;font-weight:700;margin:0 0 6px}
+.zo .hint{font-size:12.5px;color:var(--mut);margin:5px 0 16px}
+.zo input[type=text],.zo input[type=date]{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;outline:0}
+.zo input:focus{border-color:var(--g);box-shadow:0 0 0 4px rgba(14,90,50,.12)}
+.zo-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font:inherit;font-weight:800;font-size:15px;border:0;cursor:pointer;transition:transform .2s}
+.zo-btn:hover{transform:translateY(-1px)}.zo-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.zo-pri{background:var(--g);color:#fff!important}.zo-sec{background:#eef3ef;color:var(--ink)!important}.zo-wa{background:#25d366;color:#fff!important}
+.zo-full{width:100%}
+.zo-small{text-align:center;font-size:13.5px;color:var(--mut);margin:14px 0 0}
+.zo-small a{color:var(--g)!important;font-weight:800}
+.zo-alert{display:none;margin:14px 0 0;padding:13px 15px;border-radius:12px;font-size:14.3px;font-weight:600}
+.zo-alert.err{display:block;background:#fef3f2;color:var(--err);border:1px solid #fecdca}
+.zo-alert.ok{display:block;background:#ecfdf3;color:#067647;border:1px solid #abefc6}
+.zo-alert.info{display:block;background:#eff8ff;color:#175cd3;border:1px solid #b2ddff}
+.zo-spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:zos .8s linear infinite}
+@keyframes zos{to{transform:rotate(360deg)}}
+.zo-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.zo-top .no{font-size:13px;font-weight:800;letter-spacing:1px;color:var(--g)}
+.zo-top h2{font-size:24px;font-weight:800;margin:2px 0}
+.zo-top p{margin:0;color:var(--mut);font-size:14.3px}
+.zo-badge{display:inline-block;padding:7px 16px;border-radius:999px;font-weight:800;font-size:13.5px}
+.b-wait{background:#fef3c7;color:#92400e}.b-warn{background:#fee4e2;color:#b42318}.b-ok{background:#dcfce7;color:#166534}.b-no{background:#f1f5f9;color:#475467}
+.zo-tl{display:grid;grid-template-columns:repeat(4,1fr);margin:26px 0 4px;list-style:none;padding:0}
+.zo-tl li{text-align:center;position:relative;font-size:13px;font-weight:700;color:var(--mut)}
+.zo-tl li:before{content:"";position:absolute;top:18px;left:-50%;right:50%;height:3px;background:#e3ece6;z-index:0}
+.zo-tl li:first-child:before{display:none}
+.zo-tl li i{position:relative;z-index:1;display:grid;place-items:center;width:38px;height:38px;margin:0 auto 6px;border-radius:50%;background:#eef3ef;font-style:normal;font-weight:800}
+.zo-tl li.done{color:var(--g)}.zo-tl li.done i{background:var(--g);color:#fff}.zo-tl li.done:before{background:var(--g)}
+.zo-tl li.on{color:var(--ink)}.zo-tl li.on i{background:var(--gold);color:var(--g2);box-shadow:0 0 0 5px #fff3d1}.zo-tl li.on:before{background:var(--g)}
+.zo-h3{font-size:17px;font-weight:800;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.zo-ann{border-left:4px solid var(--gold);background:#fffbeb;border-radius:10px;padding:14px 16px;margin-bottom:10px;font-size:14.5px;white-space:pre-line}
+.zo-ann.g{border-color:var(--g);background:var(--g3)}
+.zo-ann b{display:block;margin-bottom:2px}
+.zo-empty{color:var(--mut);font-size:14.5px}
+.zo-dl{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.zo-dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf2ee;font-size:14.3px}
+.zo-dl span{color:var(--mut)}.zo-dl b{text-align:right}
+.zo-files{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.zo-f{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.zo-f .st{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;flex-shrink:0}
+.zo-f.ada .st{background:var(--g);color:#fff}.zo-f.kosong .st{background:#fef3c7;color:#92400e}
+.zo-f b{display:block;font-size:14.3px}.zo-f small{color:var(--mut);font-size:12.5px;word-break:break-all}
+.zo-f label{margin:0 0 0 auto;font-size:13px;font-weight:800;color:var(--g);cursor:pointer;white-space:nowrap;background:var(--g3);padding:7px 12px;border-radius:999px}
+.zo-f input{display:none}
+.zo-f.pick{border-color:var(--gold);background:#fffbeb}
+.zo-bar{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:16px}
+@media (max-width:700px){.zo-card{padding:22px}.zo-dl,.zo-files{grid-template-columns:1fr}.zo-tl li span{font-size:11.5px}}
+</style>
+
+<div class="zo" id="zoRoot">
+  <div class="zo-head">
+    <div class="zo-kick">Pendaftaran Santri Baru</div>
+    <h1>Portal Pendaftar</h1>
+    <p>Pantau status berkas dan pengumuman panitia PSB Pondok Pesantren Zubdatul Asrar NU Kota Parepare.</p>
+  </div>
+
+  <div class="zo-wrap">
+    <!-- LOGIN -->
+    <div class="zo-card zo-login" data-zo="login">
+      <h2>Masuk ke Portal</h2>
+      <p class="sub">Pantau status berkas dan pengumuman panitia.</p>
+      <form data-zo="lform" novalidate>
+        <label>Nomor Pendaftaran</label>
+        <input type="text" name="no" placeholder="ZA-2027-0001" autocomplete="username" required>
+        <div class="hint">Tertulis pada bukti pendaftaran yang Anda terima setelah mengisi formulir.</div>
+        <label>Tanggal Lahir</label>
+        <input type="date" name="tgl" autocomplete="current-password" required>
+        <div class="hint">Tanggal lahir calon santri dipakai sebagai kata sandi.</div>
+        <button type="submit" class="zo-btn zo-pri zo-full" data-zo="lbtn">Masuk ke Portal</button>
+        <div class="zo-alert" data-zo="lalert"></div>
+      </form>
+      <p class="zo-small">Lupa nomor pendaftaran atau tanggal lahir? <a data-zo="wa" href="https://wa.me/6281354990841" target="_blank" rel="noopener">Hubungi panitia PSB lewat WhatsApp</a>.</p>
+      <p class="zo-small">Belum mendaftar? <a href="/daftar">Isi formulir</a></p>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div data-zo="dash" style="display:none">
+      <div class="zo-card">
+        <div class="zo-top">
+          <div><div class="no" data-zo="d-no"></div><h2 data-zo="d-nama"></h2><p data-zo="d-sub"></p></div>
+          <span class="zo-badge" data-zo="d-status"></span>
+        </div>
+        <ol class="zo-tl" data-zo="tl">
+          <li><i>1</i><span>Isi Formulir</span></li>
+          <li><i>2</i><span>Unggah Berkas</span></li>
+          <li><i>3</i><span>Verifikasi</span></li>
+          <li><i>4</i><span>Pengumuman</span></li>
+        </ol>
+      </div>
+
+      <div class="zo-card">
+        <div class="zo-h3">📢 Pengumuman</div>
+        <div data-zo="ann"></div>
+      </div>
+
+      <div class="zo-card">
+        <div class="zo-h3">📎 Kelengkapan Berkas</div>
+        <p style="color:#5b6b61;font-size:14px;margin:-4px 0 14px">Berkas yang belum ada dapat diunggah di sini (JPG, PNG, PDF, maks. 2 MB per berkas).</p>
+        <div class="zo-files" data-zo="files"></div>
+        <div class="zo-alert" data-zo="ualert"></div>
+        <div class="zo-bar"><button type="button" class="zo-btn zo-pri" data-zo="ubtn" disabled>Unggah Berkas Terpilih</button></div>
+      </div>
+
+      <div class="zo-card">
+        <div class="zo-h3">🧾 Data Pendaftaran</div>
+        <div class="zo-dl" data-zo="data"></div>
+        <div class="zo-bar">
+          <a class="zo-btn zo-wa" data-zo="d-wa" href="#" target="_blank" rel="noopener">Hubungi Panitia</a>
+          <button type="button" class="zo-btn zo-sec" data-zo="refresh">↻ Muat Ulang</button>
+          <button type="button" class="zo-btn zo-sec" data-zo="logout">Keluar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ====== KONFIGURASI ====== */
+  var API_URL = 'GANTI_DENGAN_URL_WEB_APP_APPS_SCRIPT'; // https://script.google.com/macros/s/XXXX/exec
+  var WA = '6281354990841';
+  var MAX_MB = 2;
+  /* ========================= */
+  var s=document.currentScript, root=s&&s.getRootNode?s.getRootNode():document;
+  var R=(root.querySelector&&root.querySelector('#zoRoot'))||document.querySelector('#zoRoot'); if(!R) return;
+  function $(k){return R.querySelector('[data-zo="'+k+'"]');}
+  function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var B=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  function fmt(y){var p=String(y||'').split('-');return p.length===3?(+p[2])+' '+B[+p[1]-1]+' '+p[0]:y;}
+  function msg(el,t,c){el.className='zo-alert '+(c||'err');el.textContent=t;}
+  function clr(el){el.className='zo-alert';el.textContent='';}
+  var connected=API_URL.indexOf('script.google.com')>-1, sess=null, me=null;
+  $('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Assalamu\'alaikum Panitia PSB Zubdatul Asrar, saya lupa nomor pendaftaran/tanggal lahir untuk login Portal Pendaftar.');
+
+  function post(body){return fetch(API_URL,{method:'POST',body:JSON.stringify(body)}).then(function(r){return r.json();});}
+  function save(v){try{v?sessionStorage.setItem('zp_portal',JSON.stringify(v)):sessionStorage.removeItem('zp_portal');}catch(e){}}
+
+  function login(no,tgl,silent){
+    if(!connected){msg($('lalert'),'Portal belum terhubung ke server (API_URL belum diisi).');return Promise.resolve();}
+    var b=$('lbtn'); b.disabled=true; b.innerHTML='<span class="zo-spin"></span> Memeriksa…'; clr($('lalert'));
+    return post({action:'portal',no:no,tgl:tgl}).then(function(j){
+      if(!j.ok) throw new Error(j.message);
+      sess={no:no,tgl:tgl}; save(sess); render(j);
+    }).catch(function(e){ save(null); if(!silent) msg($('lalert'),e.message||'Gagal terhubung ke server.'); })
+      .then(function(){b.disabled=false;b.textContent='Masuk ke Portal';});
+  }
+
+  $('lform').addEventListener('submit',function(e){
+    e.preventDefault(); var no=this.no.value.trim().toUpperCase(), tgl=this.tgl.value;
+    if(!no||!tgl){msg($('lalert'),'Isi nomor pendaftaran dan tanggal lahir.');return;}
+    login(no,tgl);
+  });
+
+  var STAT={ 'Menunggu Verifikasi':['b-wait',2], 'Berkas Kurang':['b-warn',1], 'Terverifikasi':['b-ok',3], 'Diterima':['b-ok',4], 'Tidak Diterima':['b-no',4], 'Mengundurkan Diri':['b-no',4] };
+  function render(j){
+    me=j; $('login').style.display='none'; $('dash').style.display='block';
+    $('d-no').textContent='NO. '+j.nomor; $('d-nama').textContent=j.nama;
+    $('d-sub').textContent=j.program+' · '+j.gelombang+' · T.A. '+j.tahun_ajaran;
+    var st=STAT[j.status]||['b-wait',2], badge=$('d-status'); badge.className='zo-badge '+st[0]; badge.textContent=j.status;
+
+    /* Timeline: 1 formulir selalu selesai; 2 berkas selesai bila semua wajib ada */
+    var wajibOk=j.berkas.filter(function(b){return b.wajib&&!b.ada;}).length===0;
+    var lis=$('tl').children, stage=st[1];
+    for(var i=0;i<4;i++){
+      var done = i===0 || (i===1&&wajibOk&&j.status!=='Berkas Kurang') || (i===2&&stage>=3) || (i===3&&stage===4&&j.status!=='Terverifikasi');
+      var on = !done && ((i===1&&!wajibOk)||(i===1&&j.status==='Berkas Kurang')||(i===2&&stage===2&&wajibOk)||(i===3&&stage===3));
+      lis[i].className=done?'done':(on?'on':'');
+    }
+
+    /* Pengumuman */
+    var ann=[];
+    if(j.status==='Diterima') ann.push('<div class="zo-ann g"><b>Selamat! Calon santri dinyatakan DITERIMA.</b>Silakan datang sesuai jadwal kedatangan, sowan kepada Pengasuh diantar wali, lalu mengikuti penentuan asrama dan tes baca tulis Al-Qur\'an.</div>');
+    if(j.status==='Berkas Kurang') ann.push('<div class="zo-ann"><b>Berkas perlu dilengkapi.</b>Periksa catatan panitia dan unggah berkas yang diminta pada bagian Kelengkapan Berkas.</div>');
+    if(j.status==='Menunggu Verifikasi') ann.push('<div class="zo-ann g"><b>Pendaftaran sedang diverifikasi panitia.</b>Pantau portal ini secara berkala. Panitia juga dapat menghubungi Anda via WhatsApp.</div>');
+    if(j.jadwal_kedatangan) ann.push('<div class="zo-ann g"><b>📅 Jadwal Kedatangan</b>'+esc(j.jadwal_kedatangan)+'</div>');
+    if(j.catatan) ann.push('<div class="zo-ann"><b>Catatan Panitia</b>'+esc(j.catatan)+'</div>');
+    if(j.pengumuman_umum) ann.push('<div class="zo-ann"><b>Pengumuman Umum</b>'+esc(j.pengumuman_umum)+'</div>');
+    $('ann').innerHTML=ann.join('')||'<p class="zo-empty">Belum ada pengumuman.</p>';
+
+    /* Berkas */
+    var final=['Diterima','Tidak Diterima','Mengundurkan Diri'].indexOf(j.status)>-1;
+    $('files').innerHTML=j.berkas.map(function(b){
+      return '<div class="zo-f '+(b.ada?'ada':'kosong')+'" data-key="'+esc(b.key)+'"><span class="st">'+(b.ada?'✓':'!')+'</span>'+
+        '<div><b>'+esc(b.label)+(b.wajib?' <span style="color:#b42318">*</span>':'')+'</b><small>'+(b.ada?'Sudah diunggah':'Belum diunggah')+'</small></div>'+
+        (final?'':'<label>'+(b.ada?'Ganti':'Pilih')+'<input type="file" accept="image/jpeg,image/png,image/webp,application/pdf"></label>')+'</div>';
+    }).join('');
+    $('ubtn').style.display=final?'none':''; $('ubtn').disabled=true; clr($('ualert'));
+    [].forEach.call($('files').querySelectorAll('input[type=file]'),function(inp){
+      inp.addEventListener('change',function(){
+        var box=inp.closest('.zo-f'), sm=box.querySelector('small'), f=inp.files[0];
+        if(f&&f.size>MAX_MB*1048576){msg($('ualert'),'Berkas '+f.name+' melebihi '+MAX_MB+' MB.');inp.value='';return;}
+        box.classList.toggle('pick',!!f); if(f) sm.textContent='Akan diunggah: '+f.name;
+        $('ubtn').disabled=!$('files').querySelector('.pick');
+      });
+    });
+
+    /* Data */
+    var rows=[['Pilihan Program',j.program],['Jenis Kelamin',j.jenis_kelamin],['Tempat, Tgl Lahir',j.tempat_lahir+', '+fmt(j.tanggal_lahir)],['Asal Sekolah',j.asal_sekolah],
+      ['Nama Ayah',j.nama_ayah],['Nama Ibu',j.nama_ibu],['No. WhatsApp',j.wa],['Waktu Daftar',j.waktu_daftar+' WITA']];
+    $('data').innerHTML=rows.map(function(r){return '<div><span>'+r[0]+'</span><b>'+esc(r[1]||'-')+'</b></div>';}).join('');
+    $('d-wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Assalamu\'alaikum Panitia PSB Zubdatul Asrar.\nNo. Pendaftaran: '+j.nomor+'\nNama: '+j.nama+'\nSaya ingin bertanya tentang status pendaftaran.');
+  }
+
+  function readFile(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res({name:f.name,mimeType:f.type,data:String(r.result).split(',')[1]});};r.onerror=rej;r.readAsDataURL(f);});}
+  $('ubtn').addEventListener('click',function(){
+    var picks=[].slice.call($('files').querySelectorAll('.zo-f.pick')); if(!picks.length||!sess) return;
+    var b=this; b.disabled=true; b.innerHTML='<span class="zo-spin"></span> Mengunggah…'; msg($('ualert'),'Mengunggah berkas, mohon tunggu…','info');
+    var files={};
+    Promise.all(picks.map(function(box){var f=box.querySelector('input').files[0];return readFile(f).then(function(o){files[box.dataset.key]=o;});}))
+      .then(function(){return post({action:'upload',no:sess.no,tgl:sess.tgl,files:files});})
+      .then(function(j){if(!j.ok)throw new Error(j.message);render(j);msg($('ualert'),j.uploaded+' berkas berhasil diunggah. Panitia akan memeriksanya.','ok');})
+      .catch(function(e){msg($('ualert'),'Gagal mengunggah: '+(e.message||'koneksi bermasalah'));})
+      .then(function(){b.textContent='Unggah Berkas Terpilih';b.disabled=!$('files').querySelector('.pick');});
+  });
+
+  $('refresh').addEventListener('click',function(){if(sess) login(sess.no,sess.tgl,true);});
+  $('logout').addEventListener('click',function(){sess=null;me=null;save(null);$('dash').style.display='none';$('login').style.display='block';$('lform').reset();});
+
+  /* Auto-login dari sesi (mis. setelah mendaftar) */
+  try{var v=JSON.parse(sessionStorage.getItem('zp_portal')||'null'); if(v&&v.no&&v.tgl){$('lform').no.value=v.no;$('lform').tgl.value=v.tgl;login(v.no,v.tgl,true);}}catch(e){}
+})();
+</script>
+<!-- ============ /PORTAL ============ -->

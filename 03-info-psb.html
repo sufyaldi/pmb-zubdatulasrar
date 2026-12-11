@@ -1,0 +1,179 @@
+<!-- ============ PSB ZUBDATUL ASRAR — INFORMASI PSB (Embed Code, halaman /info-psb) ============ -->
+<!-- Isi API_URL di bagian script paling bawah dengan URL Web App Google Apps Script (/exec) -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+.zi,.zi *{box-sizing:border-box}
+.zi{--g:#0e5a32;--g2:#08391f;--g3:#e8f3ec;--gold:#e2b33c;--ink:#14231a;--mut:#5b6b61;--line:#e3ece6;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);line-height:1.6}
+.zi a{text-decoration:none!important}
+.zi-wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.zi-sec{padding:76px 0}
+.zi-alt{background:linear-gradient(180deg,#f4f9f5,#fff)}
+.zi-head{background:linear-gradient(135deg,#0a4527,#0e5a32 50%,#08391f);color:#fff;padding:54px 0 60px}
+.zi-crumb{font-size:13.5px;color:rgba(255,255,255,.7);margin-bottom:10px}
+.zi-crumb a{color:rgba(255,255,255,.9)!important;font-weight:700}
+.zi-head h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;margin:0 0 10px;color:#fff}
+.zi-head p{color:rgba(255,255,255,.84);max-width:720px;margin:0;font-size:16.5px}
+.zi-eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--g);background:var(--g3);padding:6px 14px;border-radius:999px;margin-bottom:12px}
+.zi-h2{font-size:clamp(24px,3.2vw,34px);font-weight:800;line-height:1.2;margin:0 0 10px}
+.zi-lead{color:var(--mut);font-size:16px;max-width:760px;margin:0 0 32px}
+.zi-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.zi-step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;position:relative}
+.zi-step b.n{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--g);color:#fff;font-size:19px;font-weight:800;margin-bottom:14px;box-shadow:0 0 0 6px var(--g3)}
+.zi-step h4{font-size:18px;font-weight:800;margin:0 0 6px}
+.zi-step p{color:var(--mut);font-size:14.5px;margin:0}
+.zi-note{margin-top:20px;background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:14px 18px;font-size:14.5px}
+.zi-req{display:grid;grid-template-columns:1.4fr .8fr;gap:26px;align-items:start}
+.zi-list{list-style:none;padding:0;margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.zi-list li{display:flex;gap:14px;padding:16px 20px;border-bottom:1px solid #edf2ee}
+.zi-list li:last-child{border-bottom:0}
+.zi-list li i{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;font-style:normal;font-weight:800;font-size:13px;display:grid;place-items:center;margin-top:2px}
+.zi-list li b{display:block}
+.zi-list li span{color:var(--mut);font-size:14.3px}
+.zi-tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.zi-tag.w{background:#fee4e2;color:#b42318}.zi-tag.o{background:#eef3ef;color:#5b6b61}
+.zi-help{background:var(--g2);color:#fff;border-radius:18px;padding:26px}
+.zi-help h4{margin:0 0 8px;font-weight:800;color:#fff}
+.zi-help p{color:rgba(255,255,255,.82);font-size:14.5px;margin:0 0 16px}
+.zi-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:800;font-size:15px;border:0;cursor:pointer;transition:transform .2s}
+.zi-btn:hover{transform:translateY(-2px)}
+.zi-wa{background:#25d366;color:#fff!important;width:100%}
+.zi-green{background:var(--g);color:#fff!important;width:100%}
+.zi-faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.zi-faq summary{cursor:pointer;list-style:none;padding:18px 54px 18px 20px;font-weight:800;position:relative}
+.zi-faq summary::-webkit-details-marker{display:none}
+.zi-faq summary:after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--g3);color:var(--g);display:grid;place-items:center;font-size:18px}
+.zi-faq details[open] summary:after{content:"–"}
+.zi-faq details p{margin:0;padding:0 20px 18px;color:var(--mut);font-size:15px}
+.zi-gel{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.zi-gcard{border-radius:20px;padding:26px;border:1.5px solid var(--line);background:#fff}
+.zi-gcard.is-buka{border-color:var(--g);box-shadow:0 14px 34px rgba(14,90,50,.14)}
+.zi-pill{display:inline-block;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px}
+.zi-pill.buka{background:#dcfce7;color:#166534}.zi-pill.segera{background:#fef3c7;color:#92400e}.zi-pill.tutup{background:#f1f5f9;color:#64748b}
+.zi-gcard h4{font-size:20px;font-weight:800;margin:10px 0 10px}
+.zi-kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px dashed #d7e3da;font-size:14.5px}
+.zi-kv b{text-align:right}
+.zi-gcard .zi-btn{margin-top:14px}
+@media (max-width:991px){.zi-steps{grid-template-columns:1fr 1fr}.zi-req{grid-template-columns:1fr}}
+@media (max-width:560px){.zi-steps{grid-template-columns:1fr}.zi-sec{padding:58px 0}}
+</style>
+
+<div class="zi" id="ziRoot">
+  <div class="zi-head">
+    <div class="zi-wrap">
+      <div class="zi-crumb"><a href="/">Beranda</a> / Informasi PSB</div>
+      <h1>Penerimaan Santri Baru</h1>
+      <p>Panduan lengkap alur pendaftaran, dokumen persyaratan, dan pemilihan gelombang santri baru Pondok Pesantren Zubdatul Asrar NU Kota Parepare tahun ajaran <span data-zi="ta">2027/2028</span>.</p>
+    </div>
+  </div>
+
+  <!-- ALUR -->
+  <section class="zi-sec">
+    <div class="zi-wrap">
+      <span class="zi-eyebrow">Langkah Mudah</span>
+      <h2 class="zi-h2">Alur Pendaftaran Online</h2>
+      <p class="zi-lead">Empat langkah sederhana yang dapat dilakukan dari rumah tanpa harus datang lebih dahulu.</p>
+      <div class="zi-steps">
+        <div class="zi-step"><b class="n">1</b><h4>Isi Formulir</h4><p>Lengkapi data calon santri, data orang tua/wali, alamat, dan pilihan program pendidikan.</p></div>
+        <div class="zi-step"><b class="n">2</b><h4>Unggah Berkas</h4><p>Unggah Kartu Keluarga, akta kelahiran, ijazah, dan dokumen pendukung lain yang diminta panitia.</p></div>
+        <div class="zi-step"><b class="n">3</b><h4>Verifikasi Panitia</h4><p>Panitia memeriksa kelengkapan dan keabsahan berkas yang Anda kirim.</p></div>
+        <div class="zi-step"><b class="n">4</b><h4>Pengumuman</h4><p>Hasil verifikasi dan jadwal kedatangan diumumkan melalui <a href="/portal" style="color:var(--g);font-weight:800">Portal Pendaftar</a>.</p></div>
+      </div>
+      <div class="zi-note"><b>Catatan:</b> calon santri juga dapat mendaftar secara luring (offline) dengan datang langsung ke sekretariat pesantren di Lappa Anging, Kecamatan Bacukiki, Kota Parepare.</div>
+    </div>
+  </section>
+
+  <!-- SYARAT -->
+  <section class="zi-sec zi-alt">
+    <div class="zi-wrap">
+      <span class="zi-eyebrow">Kelengkapan Administrasi</span>
+      <h2 class="zi-h2">Syarat &amp; Berkas Calon Santri</h2>
+      <p class="zi-lead">Siapkan dokumen asli atau scan yang jelas sebelum mulai mengisi formulir online agar verifikasi panitia lebih cepat. Format JPG, PNG, atau PDF, maksimal 2 MB per berkas.</p>
+      <div class="zi-req">
+        <ul class="zi-list">
+          <li><i>1</i><div><b>Formulir pendaftaran online <span class="zi-tag w">Wajib</span></b><span>Diisi dengan data yang valid dan benar.</span></div></li>
+          <li><i>2</i><div><b>Kartu Keluarga (KK) <span class="zi-tag w">Wajib</span></b><span>Scan atau foto jelas, terbaru, halaman yang memuat nama calon santri dan orang tua.</span></div></li>
+          <li><i>3</i><div><b>Akta Kelahiran <span class="zi-tag o">Boleh menyusul</span></b><span>Scan atau foto jelas akta kelahiran calon santri.</span></div></li>
+          <li><i>4</i><div><b>Pas foto 3×4 <span class="zi-tag o">Boleh menyusul</span></b><span>Foto resmi terbaru, wajah terlihat jelas. Bawa 3 lembar cetak saat kedatangan.</span></div></li>
+          <li><i>5</i><div><b>Ijazah / SKHUN / Surat Keterangan Lulus <span class="zi-tag o">Boleh menyusul</span></b><span>Boleh menyusul jika belum terbit.</span></div></li>
+          <li><i>6</i><div><b>KTP Ayah &amp; KTP Ibu <span class="zi-tag o">Boleh menyusul</span></b><span>Dapat diunggah lewat Portal Pendaftar atau dibawa saat tiba di pondok.</span></div></li>
+          <li><i>7</i><div><b>Surat Pindah / Mutasi <span class="zi-tag o">Jika ada</span></b><span>Hanya untuk santri pindahan dari pondok atau sekolah lain.</span></div></li>
+          <li><i>8</i><div><b>Sowan &amp; tes penempatan</b><span>Setelah dinyatakan diterima, santri sowan kepada Pengasuh diantar wali, lalu mengikuti penentuan asrama dan tes baca tulis Al-Qur'an untuk pemetaan kelas.</span></div></li>
+        </ul>
+        <div>
+          <div class="zi-help">
+            <h4>Butuh bantuan pendaftaran?</h4>
+            <p>Panitia siap membantu jika Anda kesulitan mengisi formulir atau mengunggah berkas.</p>
+            <a class="zi-btn zi-wa" data-zi="wa" href="https://wa.me/6281354990841" target="_blank" rel="noopener">Hubungi Panitia via WhatsApp</a>
+          </div>
+          <div class="zi-help" style="background:#fff;color:var(--ink);border:1px solid var(--line);margin-top:16px">
+            <h4 style="color:var(--ink)">Ketentuan umum santri</h4>
+            <p style="color:var(--mut)">Sanggup melaksanakan tata tertib dan peraturan pondok, berambut pendek dan rapi, serta berpakaian rapi dan sopan.</p>
+            <a class="zi-btn zi-green" href="/daftar">Mulai Isi Formulir</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="zi-sec">
+    <div class="zi-wrap">
+      <span class="zi-eyebrow">Tanya Jawab</span>
+      <h2 class="zi-h2">Pertanyaan yang Sering Diajukan</h2>
+      <p class="zi-lead">Pertanyaan umum seputar kehidupan asrama, biaya, dan tahapan pendaftaran calon santri baru.</p>
+      <div class="zi-faq">
+        <details open><summary>Apakah calon santri yang belum lancar membaca Al-Qur'an boleh mendaftar?</summary><p>Boleh. Tes baca tulis Al-Qur'an dilakukan setelah santri datang untuk pemetaan kelas, bukan untuk menolak pendaftar. Santri yang belum lancar akan dibimbing melalui kegiatan mengaji Al-Qur'an harian.</p></details>
+        <details><summary>Bagaimana cara memantau status pendaftaran setelah mendaftar?</summary><p>Masuk ke <a href="/portal" style="color:var(--g);font-weight:800">Portal Pendaftar</a> dengan nomor pendaftaran (tertulis pada bukti pendaftaran) dan tanggal lahir calon santri. Di portal Anda dapat melihat status verifikasi, catatan panitia, jadwal kedatangan, dan mengunggah berkas susulan.</p></details>
+        <details><summary>Apakah ijazah kelulusan dan berkas lain bisa menyusul?</summary><p>Bisa. Hanya Kartu Keluarga yang wajib diunggah saat mendaftar. Akta kelahiran, ijazah/SKL, pas foto, dan KTP orang tua dapat diunggah kemudian lewat Portal Pendaftar atau dibawa saat kedatangan.</p></details>
+        <details><summary>Apakah ada biaya pendaftaran?</summary><p>Besaran biaya pendaftaran setiap gelombang tercantum pada daftar gelombang di bawah. Rincian biaya pendidikan dan asrama disampaikan panitia setelah berkas terverifikasi.</p></details>
+        <details><summary>Apakah santri wajib tinggal di asrama?</summary><p>Ya. Santri tinggal di asrama dan mengikuti kegiatan harian pesantren mulai pukul 03.00 hingga 23.00 WITA. Penentuan asrama dilakukan pengurus setelah santri tiba.</p></details>
+        <details><summary>Bagaimana dengan aturan kunjungan orang tua di asrama?</summary><p>Kunjungan orang tua mengikuti jadwal dan tata tertib yang ditetapkan pengurus pondok. Informasi lengkap disampaikan saat kedatangan santri, atau tanyakan langsung kepada panitia via WhatsApp.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- GELOMBANG -->
+  <section class="zi-sec zi-alt" id="gelombang">
+    <div class="zi-wrap">
+      <span class="zi-eyebrow">Periode Pendaftaran</span>
+      <h2 class="zi-h2">Jadwal &amp; Gelombang Terbuka</h2>
+      <p class="zi-lead">Pilih gelombang di bawah ini untuk memulai pengisian formulir pendaftaran.</p>
+      <div class="zi-gel" data-zi="gel"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  /* ====== KONFIGURASI ====== */
+  var API_URL = 'GANTI_DENGAN_URL_WEB_APP_APPS_SCRIPT';
+  var FALLBACK = {pengaturan:{tahun_ajaran:'2027/2028', wa_panitia:'6281354990841', pendaftaran_dibuka:'YA'},
+    gelombang:[{nama:'Penerimaan Santri Baru Gelombang 1', mulai:'2026-12-15', selesai:'2027-03-31', biaya:'GRATIS'},
+               {nama:'Penerimaan Santri Baru Gelombang 2', mulai:'2027-04-01', selesai:'2027-06-30', biaya:'GRATIS'}]};
+  /* ========================= */
+  var s=document.currentScript, root=s&&s.getRootNode?s.getRootNode():document;
+  var R=(root.querySelector&&root.querySelector('#ziRoot'))||document.querySelector('#ziRoot'); if(!R) return;
+  function one(k){return R.querySelector('[data-zi="'+k+'"]');}
+  function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var B=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  function fmt(y){var p=String(y||'').split('-');return p.length===3?(+p[2])+' '+B[+p[1]-1]+' '+p[0]:y;}
+  function today(){return new Date(Date.now()+8*36e5).toISOString().slice(0,10);}
+  function render(cfg){
+    var pg=cfg.pengaturan||{}, dibuka=String(pg.pendaftaran_dibuka||'YA').toUpperCase()==='YA';
+    if(pg.tahun_ajaran) R.querySelectorAll('[data-zi="ta"]').forEach(function(e){e.textContent=pg.tahun_ajaran;});
+    if(pg.wa_panitia) one('wa').href='https://wa.me/'+pg.wa_panitia+'?text='+encodeURIComponent('Assalamu\'alaikum Panitia PSB Zubdatul Asrar, saya butuh bantuan pendaftaran santri baru.');
+    var t=today();
+    one('gel').innerHTML=(cfg.gelombang||[]).map(function(g){
+      var st=g.status||(t<g.mulai?'segera':(t>g.selesai?'tutup':'buka'));
+      var lbl={buka:'🟢 PENDAFTARAN BUKA',segera:'⏳ SEGERA DIBUKA',tutup:'DITUTUP'}[st];
+      return '<div class="zi-gcard is-'+st+'"><span class="zi-pill '+st+'">'+lbl+'</span><h4>'+esc(g.nama)+'</h4>'+
+        '<div class="zi-kv"><span>Periode Pendaftaran</span><b>'+fmt(g.mulai)+' — '+fmt(g.selesai)+'</b></div>'+
+        '<div class="zi-kv"><span>Biaya Pendaftaran</span><b>'+esc(g.biaya||'-')+'</b></div>'+
+        (dibuka&&st==='buka'?'<a class="zi-btn zi-green" href="/daftar">Daftarkan Sekarang</a>':'')+'</div>';
+    }).join('')||'<p style="color:#5b6b61">Jadwal gelombang akan segera diumumkan.</p>';
+  }
+  render(FALLBACK);
+  if(API_URL.indexOf('script.google.com')>-1) fetch(API_URL+'?action=config').then(function(r){return r.json();}).then(function(j){if(j.ok) render(j);}).catch(function(){});
+})();
+</script>
+<!-- ============ /INFO PSB ============ -->

@@ -1,0 +1,357 @@
+<!-- ============ PSB ZUBDATUL ASRAR — FORMULIR PENDAFTARAN (Embed Code, halaman /daftar) ============ -->
+<!-- Isi API_URL di bagian script paling bawah dengan URL Web App Google Apps Script (/exec) -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+.zf,.zf *{box-sizing:border-box}
+.zf{--g:#0e5a32;--g2:#08391f;--g3:#e8f3ec;--gold:#e2b33c;--ink:#14231a;--mut:#5b6b61;--line:#dbe6de;--err:#b42318;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);line-height:1.55;background:#f4f9f5;padding-bottom:70px}
+.zf a{text-decoration:none!important}
+.zf-head{background:linear-gradient(135deg,#0a4527,#0e5a32 50%,#08391f);color:#fff;padding:44px 20px 100px;text-align:center}
+.zf-head img{height:62px;background:#fff;border-radius:14px;padding:4px;margin-bottom:12px}
+.zf-kick{font-size:12.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+.zf-head h1{font-size:clamp(22px,3.4vw,32px);font-weight:800;margin:6px auto 6px;color:#fff;max-width:760px;line-height:1.25}
+.zf-head p{color:rgba(255,255,255,.85);margin:0;font-weight:600}
+.zf-wrap{max-width:860px;margin:-70px auto 0;padding:0 20px;position:relative}
+.zf-prog{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:18px;box-shadow:0 14px 34px rgba(8,57,31,.1);padding:16px 10px;margin-bottom:20px;list-style:none}
+.zf-prog li{text-align:center;font-size:13px;font-weight:700;color:var(--mut);position:relative}
+.zf-prog li i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 6px;border-radius:50%;background:#eef3ef;font-style:normal;font-weight:800}
+.zf-prog li.on{color:var(--g)}.zf-prog li.on i{background:var(--g);color:#fff;box-shadow:0 0 0 5px var(--g3)}
+.zf-prog li.done i{background:var(--gold);color:var(--g2)}
+.zf-card{background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(8,57,31,.07);padding:30px;margin-bottom:18px}
+.zf-card h2{font-size:20px;font-weight:800;margin:0 0 2px;display:flex;align-items:center;gap:10px}
+.zf-card h2 .n{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--g3);color:var(--g);font-size:15px}
+.zf-card .zf-desc{color:var(--mut);font-size:14.3px;margin:0 0 20px}
+.zf-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.zf-full{grid-column:1/-1}
+.zf label.l{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px}
+.zf .req{color:var(--err)}
+.zf .opt{color:var(--mut);font-weight:500;font-size:12.5px}
+.zf input[type=text],.zf input[type=tel],.zf input[type=date],.zf select,.zf textarea{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:0;transition:border-color .2s,box-shadow .2s}
+.zf select:disabled{background:#f3f6f4;color:#98a39c}
+.zf textarea{min-height:80px;resize:vertical}
+.zf input:focus,.zf select:focus,.zf textarea:focus{border-color:var(--g);box-shadow:0 0 0 4px rgba(14,90,50,.12)}
+.zf .zf-bad{border-color:var(--err)!important;box-shadow:0 0 0 4px rgba(180,35,24,.1)!important}
+.zf .hint{font-size:12.5px;color:var(--mut);margin-top:5px}
+.zf-note{background:#fff8e6;border:1px solid #f3d98a;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#6b4e0b}
+.zf-files{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.zf-file{border:1.8px dashed #b9d3c1;border-radius:14px;padding:14px;background:#fafdfb;cursor:pointer;display:flex;gap:12px;align-items:center;transition:.2s;margin:0}
+.zf-file:hover{border-color:var(--g);background:var(--g3)}
+.zf-file input{display:none}
+.zf-file .ic{width:42px;height:42px;border-radius:12px;background:var(--g3);display:grid;place-items:center;font-size:19px;flex-shrink:0}
+.zf-file b{display:block;font-size:14.3px}
+.zf-file small{display:block;color:var(--mut);font-size:12.3px;word-break:break-all}
+.zf-file.ok{border-style:solid;border-color:var(--g);background:var(--g3)}
+.zf-file.ok .ic{background:var(--g);color:#fff}
+.zf-file.zf-bad{border-color:var(--err)}
+.zf-check{display:flex;gap:12px;align-items:flex-start;font-size:14.3px;cursor:pointer;margin:0 0 16px}
+.zf-check input{width:20px;height:20px;margin-top:2px;accent-color:var(--g);flex-shrink:0}
+.zf-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font:inherit;font-weight:800;font-size:15.5px;border:0;cursor:pointer;transition:transform .2s;text-decoration:none!important}
+.zf-btn:hover{transform:translateY(-1px)}
+.zf-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.zf-pri{background:var(--g);color:#fff!important}
+.zf-sec{background:#eef3ef;color:var(--ink)!important}
+.zf-wa{background:#25d366;color:#fff!important}
+.zf-submit{width:100%;font-size:16.5px;padding:16px}
+.zf-priv{text-align:center;color:var(--mut);font-size:13px;margin:12px 0 0}
+.zf-alert{display:none;margin:0 0 16px;padding:14px 16px;border-radius:12px;font-size:14.5px;font-weight:600}
+.zf-alert.err{display:block;background:#fef3f2;color:var(--err);border:1px solid #fecdca}
+.zf-alert.info{display:block;background:#eff8ff;color:#175cd3;border:1px solid #b2ddff}
+.zf-spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:zfs .8s linear infinite}
+@keyframes zfs{to{transform:rotate(360deg)}}
+.zf-closed{text-align:center;padding:40px 24px}
+.zf-ok{display:none;text-align:center}
+.zf-ok.on{display:block}
+.zf-ok .chk{width:76px;height:76px;border-radius:50%;background:var(--g3);color:var(--g);display:grid;place-items:center;font-size:36px;margin:0 auto 12px}
+.zf-no{display:inline-block;font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:2px;color:var(--g2);background:#fff8e6;border:2px dashed var(--gold);padding:10px 22px;border-radius:14px;margin:12px 0 8px}
+.zf-act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.zf-login{background:var(--g3);border-radius:14px;padding:14px 18px;margin-top:18px;font-size:14.5px;text-align:left}
+.zf-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.zf-intl{text-align:center;font-size:14px;margin-top:6px}
+@media (max-width:700px){.zf-card{padding:22px}.zf-grid,.zf-files{grid-template-columns:1fr}.zf-prog li span{display:none}}
+</style>
+
+<div class="zf" id="zfRoot">
+  <div class="zf-head">
+    <img src="https://www.zubdatulasrar.sch.id/web/image/website/1/logo" alt="Logo Zubdatul Asrar">
+    <div class="zf-kick">Pendaftaran Santri Baru</div>
+    <h1>PSB Online Pondok Pesantren Zubdatul Asrar NU Kota Parepare <span data-zf="ta">2027/2028</span></h1>
+    <p data-zf="gelinfo">Memuat info gelombang…</p>
+  </div>
+
+  <div class="zf-wrap">
+    <ol class="zf-prog" aria-label="Tahapan pendaftaran" data-zf="prog">
+      <li class="on"><i>1</i><span>Isi Formulir</span></li>
+      <li><i>2</i><span>Unggah Berkas</span></li>
+      <li><i>3</i><span>Verifikasi</span></li>
+      <li><i>4</i><span>Pengumuman</span></li>
+    </ol>
+
+    <!-- DITUTUP -->
+    <div class="zf-card zf-closed" data-zf="closed" style="display:none">
+      <div style="font-size:46px">🕌</div>
+      <h2 style="justify-content:center">Pendaftaran belum dibuka</h2>
+      <p style="color:#5b6b61" data-zf="closed-msg">Saat ini tidak ada gelombang pendaftaran yang sedang dibuka.</p>
+      <div class="zf-act"><a class="zf-btn zf-pri" href="/info-psb">Lihat Jadwal Gelombang</a><a class="zf-btn zf-wa" data-zf="wa" href="https://wa.me/6281354990841" target="_blank" rel="noopener">Tanya Panitia</a></div>
+    </div>
+
+    <form data-zf="form" novalidate>
+      <input class="zf-hp" type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <!-- DATA CALON SANTRI -->
+      <section class="zf-card">
+        <h2><span class="n">1</span>Data Calon Santri</h2>
+        <p class="zf-desc">Identitas dasar untuk pendataan pondok. Kolom bertanda <span class="req">*</span> wajib diisi.</p>
+        <div class="zf-grid">
+          <div class="zf-full"><label class="l">Pilihan Program <span class="req">*</span></label>
+            <select name="program" required data-zf="program"><option value="">— Pilih program —</option></select>
+            <div class="hint">Pilihan ini menentukan unit pendidikan santri. Pastikan memilih unit yang benar; panitia dapat menyesuaikan setelah verifikasi.</div></div>
+          <div class="zf-full"><label class="l">Nama Lengkap <span class="req">*</span></label><input type="text" name="nama_lengkap" required maxlength="100" placeholder="Sesuai akta / kartu keluarga" autocomplete="name"></div>
+          <div><label class="l">Jenis Kelamin <span class="req">*</span></label>
+            <select name="jenis_kelamin" required><option value="">— Pilih —</option><option value="Laki-laki">Putra (Laki-laki)</option><option value="Perempuan">Putri (Perempuan)</option></select></div>
+          <div><label class="l">NIK <span class="opt">(opsional)</span></label><input type="text" name="nik" inputmode="numeric" pattern="\d{16}" maxlength="16" placeholder="16 angka sesuai KTP/KK"><div class="hint">Kosongkan bila belum ada. Harus 16 angka.</div></div>
+          <div><label class="l">Nomor Kartu Keluarga <span class="opt">(opsional)</span></label><input type="text" name="no_kk" inputmode="numeric" pattern="\d{16}" maxlength="16" placeholder="16 angka pada KK"><div class="hint">Tertulis di bagian atas kartu keluarga.</div></div>
+          <div><label class="l">Tempat Lahir <span class="req">*</span></label><input type="text" name="tempat_lahir" required maxlength="60" placeholder="Kota / kabupaten"></div>
+          <div><label class="l">Tanggal Lahir <span class="req">*</span></label><input type="date" name="tanggal_lahir" required><div class="hint">Dipakai sebagai kata sandi Portal Pendaftar.</div></div>
+          <div><label class="l">Asal Sekolah <span class="req">*</span></label><input type="text" name="asal_sekolah" required maxlength="100" placeholder="SD/MI / SMP/MTs asal"></div>
+          <div><label class="l">NISN <span class="opt">(opsional)</span></label><input type="text" name="nisn" inputmode="numeric" pattern="\d{10}" maxlength="10" placeholder="10 digit NISN"></div>
+        </div>
+      </section>
+
+      <!-- ORANG TUA -->
+      <section class="zf-card">
+        <h2><span class="n">2</span>Data Orang Tua / Wali</h2>
+        <p class="zf-desc">Kontak ini dipakai untuk pengumuman dan informasi dari panitia.</p>
+        <div class="zf-grid">
+          <div><label class="l">Nama Ayah <span class="req">*</span></label><input type="text" name="nama_ayah" required maxlength="100"></div>
+          <div><label class="l">Nama Ibu <span class="req">*</span></label><input type="text" name="nama_ibu" required maxlength="100"></div>
+          <div class="zf-full"><label class="l">Nomor WhatsApp Aktif <span class="req">*</span></label><input type="tel" name="wa" required inputmode="numeric" pattern="(\+?62|0)?8\d{7,12}" placeholder="08xxxxxxxxxx"><div class="hint">Nomor orang tua/wali yang aktif WhatsApp.</div></div>
+        </div>
+      </section>
+
+      <!-- ALAMAT -->
+      <section class="zf-card">
+        <h2><span class="n">3</span>Alamat</h2>
+        <p class="zf-desc">Pilih wilayah berurutan dari provinsi sampai desa.</p>
+        <div class="zf-grid" data-zf="wil">
+          <div><label class="l">Provinsi <span class="req">*</span></label><select name="provinsi" required data-lvl="0"><option value="">— Pilih Provinsi —</option></select></div>
+          <div><label class="l">Kabupaten / Kota <span class="req">*</span></label><select name="kabupaten" required data-lvl="1" disabled><option value="">— Pilih Kabupaten —</option></select></div>
+          <div><label class="l">Kecamatan <span class="req">*</span></label><select name="kecamatan" required data-lvl="2" disabled><option value="">— Pilih Kecamatan —</option></select></div>
+          <div><label class="l">Desa / Kelurahan <span class="req">*</span></label><select name="desa" required data-lvl="3" disabled><option value="">— Pilih Desa —</option></select></div>
+          <div class="zf-full"><label class="l">Alamat Detail (Jalan, RT/RW) <span class="req">*</span></label><textarea name="alamat" required maxlength="250" placeholder="Jalan, RT/RW, patokan rumah"></textarea></div>
+        </div>
+      </section>
+
+      <!-- BERKAS -->
+      <section class="zf-card">
+        <h2><span class="n">4</span>Berkas Persyaratan</h2>
+        <p class="zf-desc">Unggah foto atau pindaian dokumen. Format JPG, PNG, atau PDF. Maksimal 2 MB per berkas. Berkas opsional boleh menyusul lewat Portal Pendaftar.</p>
+        <div class="zf-files">
+          <label class="zf-file" data-req="1"><input type="file" name="kk" accept="image/jpeg,image/png,image/webp,application/pdf"><span class="ic">👨‍👩‍👦</span><span><b>Kartu Keluarga (KK) <span class="req">*</span></b><small>Halaman yang memuat nama calon santri dan orang tua.</small></span></label>
+          <label class="zf-file"><input type="file" name="akta" accept="image/jpeg,image/png,image/webp,application/pdf"><span class="ic">📄</span><span><b>Akta Kelahiran <span class="opt">(opsional)</span></b><small>Foto atau pindaian akta kelahiran calon santri.</small></span></label>
+          <label class="zf-file"><input type="file" name="ijazah" accept="image/jpeg,image/png,image/webp,application/pdf"><span class="ic">🎓</span><span><b>Ijazah / Surat Keterangan Lulus <span class="opt">(opsional)</span></b><small>Boleh menyusul bila ijazah belum terbit.</small></span></label>
+          <label class="zf-file"><input type="file" name="foto" accept="image/jpeg,image/png,image/webp"><span class="ic">🖼️</span><span><b>Pas Foto <span class="opt">(opsional)</span></b><small>Foto resmi terbaru, wajah terlihat jelas.</small></span></label>
+          <label class="zf-file"><input type="file" name="ktp_ayah" accept="image/jpeg,image/png,image/webp,application/pdf"><span class="ic">🪪</span><span><b>KTP Ayah <span class="opt">(opsional)</span></b><small>Boleh menyusul, dibawa saat tiba di pondok.</small></span></label>
+          <label class="zf-file"><input type="file" name="ktp_ibu" accept="image/jpeg,image/png,image/webp,application/pdf"><span class="ic">🪪</span><span><b>KTP Ibu <span class="opt">(opsional)</span></b><small>Boleh menyusul, dibawa saat tiba di pondok.</small></span></label>
+          <label class="zf-file zf-full"><input type="file" name="surat_pindah" accept="image/jpeg,image/png,image/webp,application/pdf"><span class="ic">🔁</span><span><b>Surat Pindah / Mutasi <span class="opt">(opsional)</span></b><small>Hanya untuk santri pindahan dari pondok/sekolah lain.</small></span></label>
+        </div>
+      </section>
+
+      <section class="zf-card">
+        <label class="zf-check"><input type="checkbox" name="setuju" required><span>Saya menyatakan data yang diisi benar, dan calon santri sanggup melaksanakan tata tertib serta peraturan Pondok Pesantren Zubdatul Asrar NU Kota Parepare.</span></label>
+        <div class="zf-alert" data-zf="alert"></div>
+        <button type="submit" class="zf-btn zf-pri zf-submit" data-zf="submit">Kirim Formulir Pendaftaran</button>
+        <p class="zf-priv">🔒 Data Anda hanya dipakai untuk proses penerimaan santri baru.</p>
+      </section>
+    </form>
+
+    <!-- SUKSES -->
+    <div class="zf-card zf-ok" data-zf="ok">
+      <div class="chk">✓</div>
+      <h2 style="justify-content:center">Pendaftaran Berhasil Dikirim</h2>
+      <p style="color:#5b6b61;margin:4px 0 0">Berkas Anda masuk tahap <b>verifikasi panitia</b>. Simpan nomor pendaftaran berikut.</p>
+      <div class="zf-no" data-zf="ok-no">-</div>
+      <p style="margin:0"><b data-zf="ok-nama"></b> · <span data-zf="ok-prog"></span></p>
+      <div class="zf-login">🔑 <b>Login Portal Pendaftar:</b> gunakan <b>nomor pendaftaran</b> di atas dan <b>tanggal lahir</b> calon santri untuk memantau status, melihat pengumuman, dan mengunggah berkas susulan.</div>
+      <div class="zf-act">
+        <a class="zf-btn zf-pri" href="/portal" data-zf="ok-portal">Masuk Portal Pendaftar</a>
+        <button type="button" class="zf-btn zf-sec" data-zf="ok-print">Cetak Bukti Pendaftaran</button>
+        <a class="zf-btn zf-wa" data-zf="ok-wa" href="#" target="_blank" rel="noopener">Konfirmasi via WhatsApp</a>
+      </div>
+    </div>
+
+    <p class="zf-intl">Sudah mendaftar? <a href="/portal" style="color:var(--g);font-weight:800">Masuk ke Portal Pendaftar</a></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ====== KONFIGURASI ====== */
+  var API_URL = 'GANTI_DENGAN_URL_WEB_APP_APPS_SCRIPT'; // https://script.google.com/macros/s/XXXX/exec
+  var WILAYAH_API = 'https://www.emsifa.com/api-wilayah-indonesia/api/'; // data wilayah Kemendagri (gratis)
+  var DEFAULT_PROVINSI = 'SULAWESI SELATAN';
+  var MAX_MB = 2;
+  var FALLBACK_PROGRAM = [
+    {kode:'wusta', nama:'Diniyah Wusta (setingkat SMP/MTs)', buka:true},
+    {kode:'ulya', nama:'Diniyah Ulya (setingkat SMA/MA)', buka:true},
+    {kode:'tahfidz', nama:'Tahfidz Al-Qur\'an', buka:true}
+  ];
+  /* ========================= */
+
+  var s=document.currentScript, root=s&&s.getRootNode?s.getRootNode():document;
+  var R=(root.querySelector&&root.querySelector('#zfRoot'))||document.querySelector('#zfRoot'); if(!R) return;
+  function $(k){return R.querySelector('[data-zf="'+k+'"]');}
+  function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var B=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  function fmt(y){var p=String(y||'').split('-');return p.length===3?(+p[2])+' '+B[+p[1]-1]+' '+p[0]:y;}
+  var connected=API_URL.indexOf('script.google.com')>-1, WA='6281354990841', TA='2027/2028';
+  var form=$('form'), alertBox=$('alert');
+  function alertMsg(m,t){alertBox.className='zf-alert '+(t||'err');alertBox.textContent=m;}
+  var qsProgram=(location.search.match(/[?&]program=([^&]+)/)||[])[1];
+
+  /* ---------- Program ---------- */
+  function fillProgram(list){
+    var sel=$('program'), cur=sel.value||decodeURIComponent(qsProgram||'');
+    sel.innerHTML='<option value="">— Pilih program —</option>'+list.filter(function(p){return p.buka!==false;})
+      .map(function(p){return '<option value="'+esc(p.kode)+'">'+esc(p.nama)+'</option>';}).join('');
+    if(cur) sel.value=cur;
+  }
+  fillProgram(FALLBACK_PROGRAM);
+
+  /* ---------- Config ---------- */
+  function applyConfig(cfg){
+    var pg=cfg.pengaturan||{};
+    if(pg.tahun_ajaran){TA=pg.tahun_ajaran;$('ta').textContent=TA;}
+    if(pg.wa_panitia){WA=pg.wa_panitia;$('wa').href='https://wa.me/'+WA;}
+    if(cfg.program&&cfg.program.length) fillProgram(cfg.program);
+    var open=(cfg.gelombang||[]).filter(function(g){return g.status==='buka';})[0];
+    var next=(cfg.gelombang||[]).filter(function(g){return g.status==='segera';})[0];
+    if(String(pg.pendaftaran_dibuka||'YA').toUpperCase()==='YA'&&open){
+      $('gelinfo').textContent='🟢 '+open.nama+' · dibuka s.d. '+fmt(open.selesai)+' · Biaya: '+(open.biaya||'-');
+    }else{
+      $('gelinfo').textContent=next?'⏳ '+next.nama+' dibuka '+fmt(next.mulai):'Pendaftaran ditutup';
+      $('closed-msg').textContent=next?'Pendaftaran '+next.nama+' akan dibuka pada '+fmt(next.mulai)+'.':'Saat ini tidak ada gelombang pendaftaran yang sedang dibuka.';
+      form.style.display='none'; $('closed').style.display='block';
+    }
+  }
+  if(connected) fetch(API_URL+'?action=config').then(function(r){return r.json();}).then(function(j){if(j.ok)applyConfig(j);})
+    .catch(function(){$('gelinfo').textContent='Info gelombang tidak dapat dimuat';});
+  else $('gelinfo').textContent='⚠️ Formulir belum terhubung ke server (API_URL belum diisi)';
+
+  /* ---------- Wilayah berjenjang ---------- */
+  var sels=[].slice.call($('wil').querySelectorAll('select[data-lvl]'));
+  var EP=['provinces.json','regencies/{id}.json','districts/{id}.json','villages/{id}.json'];
+  function title(t){return String(t).toLowerCase().replace(/\b\w/g,function(c){return c.toUpperCase();});}
+  function loadLvl(lvl,parentId){
+    var sel=sels[lvl], ph=sel.options[0].text;
+    sel.innerHTML='<option value="">Memuat…</option>'; sel.disabled=true;
+    return fetch(WILAYAH_API+EP[lvl].replace('{id}',parentId)).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(rows){
+      sel.innerHTML='<option value="">'+ph.replace('Memuat…','')+'</option>'+rows.map(function(x){return '<option value="'+esc(title(x.name))+'" data-id="'+x.id+'">'+esc(title(x.name))+'</option>';}).join('');
+      sel.options[0].text=['— Pilih Provinsi —','— Pilih Kabupaten —','— Pilih Kecamatan —','— Pilih Desa —'][lvl];
+      sel.disabled=false; return rows;
+    });
+  }
+  function toText(){ // cadangan bila API wilayah tidak bisa diakses
+    sels.forEach(function(sel){
+      var inp=document.createElement('input'); inp.type='text'; inp.name=sel.name; inp.required=true; inp.maxLength=80;
+      inp.placeholder=sel.options[0].text.replace(/[—]/g,'').replace('Pilih','Ketik').trim();
+      if(sel.name==='provinsi') inp.value='Sulawesi Selatan';
+      sel.parentNode.replaceChild(inp,sel);
+    });
+  }
+  sels.forEach(function(sel,lvl){
+    sel.addEventListener('change',function(){
+      for(var k=lvl+1;k<sels.length;k++){sels[k].innerHTML='<option value="">'+['','— Pilih Kabupaten —','— Pilih Kecamatan —','— Pilih Desa —'][k]+'</option>';sels[k].disabled=true;}
+      var opt=sel.options[sel.selectedIndex];
+      if(lvl<sels.length-1&&opt&&opt.dataset.id) loadLvl(lvl+1,opt.dataset.id).catch(toText);
+    });
+  });
+  loadLvl(0).then(function(){
+    var p=sels[0]; [].forEach.call(p.options,function(o){if(o.value.toUpperCase()===DEFAULT_PROVINSI)p.value=o.value;});
+    if(p.value) p.dispatchEvent(new Event('change'));
+  }).catch(toText);
+
+  /* ---------- Berkas ---------- */
+  var files=[].slice.call(R.querySelectorAll('.zf-file input'));
+  files.forEach(function(inp){
+    var lb=inp.closest('.zf-file'), sm=lb.querySelector('small'), orig=sm.textContent;
+    inp.addEventListener('change',function(){
+      var f=inp.files[0]; lb.classList.remove('zf-bad','ok');
+      if(!f){sm.textContent=orig;return;}
+      if(f.size>MAX_MB*1048576){lb.classList.add('zf-bad');sm.textContent='Terlalu besar ('+(f.size/1048576).toFixed(1)+' MB). Maks. '+MAX_MB+' MB.';return;}
+      lb.classList.add('ok'); sm.textContent='✓ '+f.name+' · '+Math.round(f.size/1024)+' KB';
+      setProg();
+    });
+  });
+  function readFile(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res({name:f.name,mimeType:f.type,data:String(r.result).split(',')[1]});};r.onerror=rej;r.readAsDataURL(f);});}
+  function setProg(){var li=$('prog').children; var hasKK=form.querySelector('[name=kk]').files.length>0; li[0].className=hasKK?'done':'on'; li[1].className=hasKK?'on':'';}
+
+  /* ---------- Validasi ---------- */
+  form.addEventListener('input',function(e){if(e.target.classList)e.target.classList.remove('zf-bad');});
+  function validate(){
+    var first=null;
+    form.querySelectorAll('input:not([type=file]):not([type=checkbox]):not(.zf-hp),select,textarea').forEach(function(el){
+      if(typeof el.value==='string'&&el.tagName!=='SELECT') el.value=el.value.trim();
+      var bad=!el.checkValidity()||(el.required&&!el.value); el.classList.toggle('zf-bad',bad); if(bad&&!first) first=el;
+    });
+    files.forEach(function(inp){
+      var lb=inp.closest('.zf-file'), f=inp.files[0];
+      var bad=(lb.dataset.req&&!f)||(f&&f.size>MAX_MB*1048576);
+      lb.classList.toggle('zf-bad',!!bad); if(bad&&!first) first=lb;
+    });
+    var cb=form.querySelector('[name=setuju]'); if(!cb.checked&&!first) first=cb.closest('label');
+    if(first){
+      alertMsg('Mohon lengkapi kolom yang ditandai merah (cek format NIK/KK 16 angka, nomor WhatsApp, Kartu Keluarga wajib diunggah, dan persetujuan).');
+      first.scrollIntoView({behavior:'smooth',block:'center'}); if(first.focus) first.focus({preventScroll:true});
+      return false;
+    }
+    return true;
+  }
+
+  /* ---------- Kirim ---------- */
+  var last=null;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!validate()) return;
+    if(!connected){alertMsg('Formulir belum terhubung ke server. Hubungi admin website.');return;}
+    var btn=$('submit'); btn.disabled=true; btn.innerHTML='<span class="zf-spin"></span> Mengirim formulir…';
+    alertMsg('Mengunggah data dan berkas, mohon tunggu dan jangan tutup halaman ini…','info');
+    var data={}; [].forEach.call(form.elements,function(el){if(el.name&&el.type!=='file'&&el.type!=='checkbox'&&el.type!=='submit')data[el.name]=String(el.value||'').trim();});
+    var hp=data.website_url||''; delete data.website_url;
+    var payloadFiles={};
+    Promise.all(files.map(function(inp){return inp.files[0]?readFile(inp.files[0]).then(function(o){payloadFiles[inp.name]=o;}):null;}))
+      .then(function(){return fetch(API_URL,{method:'POST',body:JSON.stringify({action:'daftar',data:data,files:payloadFiles,hp:hp})});})
+      .then(function(r){return r.json();})
+      .then(function(j){if(!j.ok)throw new Error(j.message||'Gagal mengirim');last={res:j,data:data};done(j,data);})
+      .catch(function(err){alertMsg('Pendaftaran gagal: '+(err.message||'koneksi bermasalah')+'. Silakan coba lagi.');})
+      .then(function(){btn.disabled=false;btn.textContent='Kirim Formulir Pendaftaran';});
+  });
+
+  function done(j,d){
+    form.style.display='none'; $('ok').classList.add('on');
+    var li=$('prog').children; li[0].className='done'; li[1].className='done'; li[2].className='on';
+    $('ok-no').textContent=j.nomor; $('ok-nama').textContent=j.nama; $('ok-prog').textContent=j.program+' · '+j.gelombang;
+    try{sessionStorage.setItem('zp_portal',JSON.stringify({no:j.nomor,tgl:d.tanggal_lahir}));}catch(e){}
+    $('ok-wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Assalamu\'alaikum Panitia PSB Zubdatul Asrar.\nSaya telah mendaftar online:\nNo. Pendaftaran: '+j.nomor+'\nNama: '+j.nama+'\nProgram: '+j.program+'\nMohon informasi selanjutnya. Terima kasih.');
+    $('ok').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  $('ok-print').addEventListener('click',function(){
+    if(!last) return; var j=last.res, d=last.data, w=window.open('','_blank'); if(!w) return;
+    var rows=[['Nomor Pendaftaran',j.nomor],['Nama Lengkap',j.nama],['Jenis Kelamin',d.jenis_kelamin],['Tempat, Tanggal Lahir',d.tempat_lahir+', '+fmt(d.tanggal_lahir)],
+      ['Pilihan Program',j.program],['Asal Sekolah',d.asal_sekolah],['Nama Ayah / Ibu',d.nama_ayah+' / '+d.nama_ibu],['No. WhatsApp',d.wa],
+      ['Alamat',d.alamat+', '+d.desa+', '+d.kecamatan+', '+d.kabupaten+', '+d.provinsi],['Gelombang',j.gelombang],['Tahun Ajaran',j.tahun_ajaran],['Waktu Daftar',j.waktu+' WITA']];
+    w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Bukti Pendaftaran '+esc(j.nomor)+'</title><style>body{font-family:Arial,sans-serif;max-width:720px;margin:28px auto;color:#14231a}'+
+      '.h{display:flex;gap:16px;align-items:center;border-bottom:3px solid #0e5a32;padding-bottom:12px}.h img{height:64px}.h h1{font-size:17px;margin:0}.h p{margin:3px 0 0;font-size:12.5px}'+
+      'h2{text-align:center;font-size:16px;margin:20px 0 4px}.no{text-align:center;font-size:26px;font-weight:bold;letter-spacing:2px;border:2px dashed #e2b33c;padding:8px;margin:8px auto 16px;width:60%}'+
+      'table{width:100%;border-collapse:collapse}td{padding:7px 8px;border-bottom:1px solid #ddd;font-size:13.5px;vertical-align:top}td:first-child{width:36%;color:#555}'+
+      '.f{margin-top:22px;font-size:12.5px;color:#444;border:1px solid #cfe3d6;background:#f3faf5;padding:10px 12px;border-radius:6px}</style></head><body>'+
+      '<div class="h"><img src="https://www.zubdatulasrar.sch.id/web/image/website/1/logo"><div><h1>PONDOK PESANTREN ZUBDATUL ASRAR NAHDLATUL ULAMA KOTA PAREPARE</h1><p>Lappa Anging, Kec. Bacukiki, Kota Parepare, Sulawesi Selatan · pmb.zubdatulasrar.sch.id</p></div></div>'+
+      '<h2>BUKTI PENDAFTARAN SANTRI BARU</h2><div class="no">'+esc(j.nomor)+'</div><table>'+
+      rows.map(function(r){return '<tr><td>'+r[0]+'</td><td><b>'+esc(r[1]||'-')+'</b></td></tr>';}).join('')+'</table>'+
+      '<div class="f"><b>Login Portal Pendaftar</b> (pmb.zubdatulasrar.sch.id/portal): nomor pendaftaran + tanggal lahir calon santri. '+
+      'Pantau hasil verifikasi dan jadwal kedatangan di portal. Saat kedatangan, bawa bukti ini beserta berkas asli/fotokopi dan pas foto 3×4 sebanyak 3 lembar.</div>'+
+      '<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>');
+    w.document.close();
+  });
+})();
+</script>
+<!-- ============ /FORMULIR ============ -->

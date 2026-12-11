@@ -1,0 +1,361 @@
+<!-- ============ PSB ZUBDATUL ASRAR — HOMEPAGE (Embed Code, halaman /) ============ -->
+<!-- Isi API_URL di bagian script paling bawah dengan URL Web App Google Apps Script (/exec) -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@700&display=swap');
+.zh,.zh *{box-sizing:border-box}
+.zh{--g:#0e5a32;--g2:#08391f;--g3:#e8f3ec;--gold:#e2b33c;--ink:#14231a;--mut:#5b6b61;--line:#e3ece6;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);line-height:1.6}
+.zh a{text-decoration:none!important}
+.zh-wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.zh-sec{padding:84px 0}
+.zh-alt{background:linear-gradient(180deg,#f4f9f5,#fff)}
+.zh-eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--g);background:var(--g3);padding:6px 14px;border-radius:999px;margin-bottom:12px}
+.zh-h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;line-height:1.2;margin:0 0 12px;color:var(--ink)}
+.zh-lead{color:var(--mut);font-size:16.5px;max-width:720px;margin:0}
+.zh-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.zh-center{text-align:center}.zh-center .zh-lead{margin:0 auto}
+.zh-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:800;font-size:15px;transition:transform .2s,filter .2s;border:0;cursor:pointer}
+.zh-btn:hover{transform:translateY(-2px)}
+.zh-gold{background:var(--gold);color:var(--g2)!important;box-shadow:0 8px 24px rgba(226,179,60,.35)}
+.zh-ghost{background:rgba(255,255,255,.1);color:#fff!important;border:1.5px solid rgba(255,255,255,.35)}
+.zh-green{background:var(--g);color:#fff!important}
+.zh-out{background:#fff;color:var(--g)!important;border:1.5px solid var(--g)}
+.zh-link{color:var(--g)!important;font-weight:800}
+
+/* HERO */
+.zh-hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1100px 520px at 90% -10%,rgba(226,179,60,.22),transparent 60%),linear-gradient(135deg,#0a4527,#0e5a32 45%,#08391f);padding:72px 0 80px}
+.zh-hero:before{content:"";position:absolute;inset:0;opacity:.07;background-image:radial-gradient(circle at 25px 25px,#fff 2px,transparent 2.5px),radial-gradient(circle at 75px 75px,#fff 2px,transparent 2.5px);background-size:100px 100px}
+.zh-hero-grid{position:relative;display:grid;grid-template-columns:1.2fr .95fr;gap:48px;align-items:center}
+.zh-kicker{font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold)}
+.zh-inst{font-size:17px;font-weight:700;color:rgba(255,255,255,.95);margin-top:2px}
+.zh-hero h1{font-size:clamp(36px,5vw,58px);font-weight:800;line-height:1.05;margin:18px 0 14px;color:#fff}
+.zh-hero p.zh-p{color:rgba(255,255,255,.84);font-size:16.5px;max-width:580px;margin:0 0 24px}
+.zh-act{display:flex;flex-wrap:wrap;gap:12px}
+.zh-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.zh-chips span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:700}
+.zh-reg{background:#fff;color:var(--ink);border-radius:22px;padding:26px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.zh-reg-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.zh-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;letter-spacing:.5px}
+.zh-pill.buka{background:#dcfce7;color:#166534}.zh-pill.segera{background:#fef3c7;color:#92400e}.zh-pill.tutup{background:#f1f5f9;color:#64748b}
+.zh-reg h3{font-size:22px;font-weight:800;margin:6px 0 4px}
+.zh-reg .zh-msg{color:var(--mut);font-size:14px;margin:0 0 16px}
+.zh-kv{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px dashed #d7e3da;font-size:14.5px}
+.zh-kv b{font-weight:800;text-align:right}
+.zh-reg .zh-btn{width:100%;margin-top:12px}
+.zh-reg .zh-sub{display:block;text-align:center;margin-top:12px;font-size:14px}
+.zh-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.zh-stats div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 8px;text-align:center}
+.zh-stats b{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.1}
+.zh-stats small{font-size:11px;font-weight:800;letter-spacing:.8px;color:rgba(255,255,255,.75);text-transform:uppercase}
+
+/* SAMBUTAN */
+.zh-quote{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:24px;padding:40px;box-shadow:0 18px 40px rgba(8,57,31,.07)}
+.zh-quote .q{font-family:Georgia,serif;font-size:110px;line-height:.8;color:var(--gold)}
+.zh-quote blockquote{margin:0;font-size:17.5px;color:#2b3a31;font-style:italic}
+.zh-quote cite{display:block;margin-top:16px;font-style:normal;font-weight:800;color:var(--g)}
+
+/* TENTANG */
+.zh-about{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.zh-about p{color:#34443a;font-size:15.8px}
+.zh-vm{background:var(--g2);color:#fff;border-radius:22px;padding:30px}
+.zh-vm h4{color:var(--gold);font-size:15px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin:0 0 8px}
+.zh-vm p{color:rgba(255,255,255,.88);font-size:15px;margin:0 0 20px}
+.zh-vm ol{margin:0;padding-left:20px;color:rgba(255,255,255,.88);font-size:14.6px}
+.zh-vm li{margin-bottom:8px}
+
+/* UNIT / KEGIATAN */
+.zh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.zh-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .25s,box-shadow .25s,border-color .25s;display:flex;flex-direction:column}
+.zh-box:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(8,57,31,.1);border-color:#bfd8c7}
+.zh-cat{font-size:11.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--g);background:var(--g3);align-self:flex-start;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.zh-cat.alt{background:#fff6dd;color:#8a6410}
+.zh-box h4{font-size:18px;font-weight:800;margin:0 0 6px}
+.zh-box p{color:var(--mut);font-size:14.5px;margin:0 0 14px;flex:1}
+.zh-ico{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--g3);margin-bottom:14px}
+
+/* GELOMBANG */
+.zh-gel{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.zh-gcard{border-radius:20px;padding:26px;border:1.5px solid var(--line);background:#fff}
+.zh-gcard.is-buka{border-color:var(--g);box-shadow:0 14px 34px rgba(14,90,50,.14)}
+.zh-gcard h4{font-size:20px;font-weight:800;margin:10px 0 4px}
+.zh-gcard .zh-btn{width:100%;margin-top:14px}
+
+/* BERITA */
+.zh-news{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.zh-post{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;color:var(--ink)!important}
+.zh-post:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(8,57,31,.1)}
+.zh-post .img{aspect-ratio:16/10;background:#dfe9e2 center/cover no-repeat}
+.zh-post .bd{padding:18px 20px 22px}
+.zh-post .meta{font-size:12.5px;color:var(--mut);font-weight:700;margin-bottom:6px}
+.zh-post .meta span{color:var(--g)}
+.zh-post h4{font-size:17px;font-weight:800;margin:0 0 6px;line-height:1.35}
+.zh-post p{font-size:14px;color:var(--mut);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.zh-skel{background:linear-gradient(90deg,#eef3ef 25%,#f7faf8 50%,#eef3ef 75%);background-size:200% 100%;animation:zhsk 1.2s infinite;border-radius:18px;min-height:300px}
+@keyframes zhsk{to{background-position:-200% 0}}
+
+/* GALERI */
+.zh-gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:12px}
+.zh-gal a{position:relative;border-radius:14px;overflow:hidden;background:#dfe9e2 center/cover no-repeat}
+.zh-gal a:first-child{grid-column:span 2;grid-row:span 2}
+.zh-gal a span{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7));opacity:0;transition:.25s}
+.zh-gal a:hover span{opacity:1}
+
+/* WA FLOAT */
+.zh-wa{position:fixed;right:18px;bottom:18px;z-index:1020;display:flex;align-items:center;gap:8px;background:#25d366;color:#fff!important;font-weight:800;font-size:14px;padding:12px 18px;border-radius:999px;box-shadow:0 10px 26px rgba(37,211,102,.4)}
+
+@media (max-width:991px){
+  .zh-hero-grid,.zh-about{grid-template-columns:1fr}
+  .zh-news{grid-template-columns:1fr 1fr}
+  .zh-gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+  .zh-quote{grid-template-columns:1fr;padding:28px}.zh-quote .q{font-size:70px}
+}
+@media (max-width:600px){
+  .zh-sec{padding:62px 0}.zh-news{grid-template-columns:1fr}
+  .zh-stats{grid-template-columns:1fr 1fr}
+  .zh-wa span{display:none}
+}
+</style>
+
+<div class="zh" id="zhRoot">
+
+  <!-- HERO -->
+  <section class="zh-hero" id="beranda">
+    <div class="zh-wrap zh-hero-grid">
+      <div>
+        <div class="zh-kicker">Website Resmi Penerimaan Santri Baru</div>
+        <div class="zh-inst">Pondok Pesantren Zubdatul Asrar Nahdlatul Ulama Kota Parepare</div>
+        <h1>Penerimaan Santri Baru <span style="color:var(--gold)" data-zh="ta">2027/2028</span></h1>
+        <p class="zh-p">Informasi PSB Online Pondok Pesantren Zubdatul Asrar NU Kota Parepare: pendaftaran jenjang Diniyah Wusta (setingkat SMP/MTs), Diniyah Ulya (setingkat SMA/MA), dan program Tahfidz Al-Qur'an. Putra dan putri.</p>
+        <div class="zh-act">
+          <a class="zh-btn zh-gold" href="/daftar">Daftar Sekarang Online</a>
+          <a class="zh-btn zh-ghost" href="#tentang">Kenali Lembaga Kami</a>
+        </div>
+        <div class="zh-chips"><span>🕌 Didirikan PCNU Kota Parepare</span><span>📚 Kurikulum Kitab Kuning &amp; Umum</span><span>🏠 Asrama Putra &amp; Putri</span></div>
+      </div>
+      <div>
+        <div class="zh-reg">
+          <div class="zh-reg-top"><span class="zh-pill buka" data-zh="reg-pill">🟢 PENDAFTARAN DIBUKA</span><small style="color:#5b6b61;font-weight:700">T.A. <span data-zh="ta">2027/2028</span></small></div>
+          <h3 data-zh="reg-nama">Penerimaan Santri Baru</h3>
+          <p class="zh-msg" data-zh="reg-msg">Penerimaan santri baru sedang berlangsung. Segera amankan kuota Anda sebelum batas periode berakhir.</p>
+          <div class="zh-kv"><span>Batas Pendaftaran</span><b data-zh="reg-batas">-</b></div>
+          <div class="zh-kv"><span>Biaya Formulir</span><b data-zh="reg-biaya">-</b></div>
+          <a class="zh-btn zh-green" href="/daftar" data-zh="reg-btn">Daftar Sekarang Online</a>
+          <a class="zh-sub zh-link" href="#pendaftaran">Lihat Semua Gelombang →</a>
+        </div>
+        <div class="zh-stats">
+          <div><b data-zh="st-aktif">180</b><small>Santri Aktif</small></div>
+          <div><b data-zh="st-putra">150</b><small>Putra</small></div>
+          <div><b data-zh="st-putri">30</b><small>Putri</small></div>
+          <div><b data-zh="st-berdiri">2018</b><small>Berdiri</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMBUTAN -->
+  <section class="zh-sec">
+    <div class="zh-wrap">
+      <div class="zh-center" style="margin-bottom:30px"><span class="zh-eyebrow">Amanah &amp; Pesan</span><h2 class="zh-h2">Sambutan Pengasuh Pondok</h2></div>
+      <div class="zh-quote">
+        <div class="q">“</div>
+        <div>
+          <!-- EDIT: ganti dengan sambutan resmi dan nama Pengasuh -->
+          <blockquote>Pendaftaran Santri Baru Pondok Pesantren Zubdatul Asrar Nahdlatul Ulama Kota Parepare tahun ajaran <span data-zh="ta">2027/2028</span> kini dapat dilakukan secara online. Kami mengajak para orang tua menitipkan putra-putrinya untuk dididik dalam tradisi ilmu Ahlussunnah wal Jama'ah: mengkaji kitab-kitab turats, menghafal Al-Qur'an, dan menempa akhlak dalam kehidupan berasrama. Seluruh santri tinggal di asrama dan mengikuti pembinaan 24 jam, agar tumbuh menjadi generasi yang berkarakter, religius, dan cinta tanah air.</blockquote>
+          <cite>— Pengasuh Pondok Pesantren Zubdatul Asrar NU Kota Parepare</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TENTANG -->
+  <section class="zh-sec zh-alt" id="tentang">
+    <div class="zh-wrap zh-about">
+      <div>
+        <span class="zh-eyebrow">Tentang Kami</span>
+        <h2 class="zh-h2">Profil Lembaga Pendidikan</h2>
+        <p>Pondok Pesantren Zubdatul Asrar Nahdlatul Ulama Kota Parepare terletak di Lappa Anging, Kecamatan Bacukiki, dan didirikan pada 7 Juli 2018 oleh Pengurus Cabang Nahdlatul Ulama Kota Parepare. Pesantren ini mengembangkan pendidikan formal dengan penekanan pada kajian keagamaan yang mendalam, untuk membentuk generasi yang cerdas secara intelektual sekaligus kokoh dalam iman dan akhlak.</p>
+        <p>Keunggulan utamanya adalah pengajaran kitab-kitab klasik (kitab kuning) secara komprehensif dengan pendekatan tradisional, dipadukan dengan keterampilan praktis untuk menjawab tantangan modernisasi dan globalisasi. Pesantren juga mengembangkan potensi budaya dan ekonomi santri, serta berpegang teguh pada nilai-nilai Islam moderat dan Islam Nusantara.</p>
+        <a class="zh-btn zh-out" href="https://www.zubdatulasrar.sch.id/profil-dan-sejarah-ponpe-zubdatul-asrar-nadlatul-ulama" target="_blank" rel="noopener" style="margin-top:8px">Baca Profil Lengkap</a>
+      </div>
+      <div class="zh-vm">
+        <h4>Visi Lembaga</h4>
+        <p>Membangun lembaga pendidikan yang mapan dan berorientasi pada pembentukan manusia yang berkarakter, religius, dan nasionalis, sehingga memberi kontribusi nyata bagi agama, bangsa, dan negara.</p>
+        <h4>Misi Lembaga</h4>
+        <ol>
+          <li>Mendidik generasi dengan ilmu-ilmu keagamaan bersumber dari kitab-kitab turats.</li>
+          <li>Menanamkan nilai ilmu pengetahuan mulai dari keluarga sebagai fondasi karakter berbudi pekerti luhur.</li>
+          <li>Mewujudkan pendidikan formal yang terintegrasi dengan sistem pendidikan nasional.</li>
+          <li>Membangun pendidikan madrasah untuk menyiapkan SDM profesional yang mengabdi kepada agama, bangsa, dan negara.</li>
+          <li>Menjawab tantangan globalisasi dengan lulusan yang siap berkontribusi di berbagai bidang.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENDIDIKAN -->
+  <section class="zh-sec" id="pendidikan">
+    <div class="zh-wrap">
+      <div class="zh-head"><div><span class="zh-eyebrow">Kurikulum &amp; Jenjang</span><h2 class="zh-h2">Unit Pendidikan Tersedia</h2>
+        <p class="zh-lead">Pilihan jenjang pendidikan diniyah dan program pesantren dengan kurikulum terpadu untuk membentuk kepribadian unggul santri.</p></div></div>
+      <div class="zh-grid" data-zh="units"></div>
+    </div>
+  </section>
+
+  <!-- AKTIVITAS -->
+  <section class="zh-sec zh-alt">
+    <div class="zh-wrap">
+      <div class="zh-head"><div><span class="zh-eyebrow">Aktivitas Santri</span><h2 class="zh-h2">Kehidupan Harian di Pesantren</h2>
+        <p class="zh-lead">Kegiatan terarah sejak sebelum subuh hingga malam untuk membiasakan ibadah, ilmu, dan kebersamaan.</p></div>
+        <a class="zh-link" href="https://www.zubdatulasrar.sch.id/kegiatan-harian-santri" target="_blank" rel="noopener">Jadwal lengkap →</a></div>
+      <div class="zh-grid">
+        <div class="zh-box"><div class="zh-ico">🌙</div><h4>Tahajjud &amp; Subuh Berjamaah</h4><p>Santri bangun pukul 03.00 WITA untuk shalat tahajjud dan persiapan shalat subuh.</p></div>
+        <div class="zh-box"><div class="zh-ico">📖</div><h4>Mengaji Al-Qur'an</h4><p>Tadarus pagi dan malam, termasuk tartil Al-Qur'an bersama seluruh santri.</p></div>
+        <div class="zh-box"><div class="zh-ico">📜</div><h4>Setoran Nadzoman &amp; Kitab</h4><p>Setoran hafalan nadzom dan kitab setiap siang setelah shalat dzuhur.</p></div>
+        <div class="zh-box"><div class="zh-ico">🤲</div><h4>Waqiah, Ratib &amp; Burdah</h4><p>Pembacaan Surah Al-Waqiah, ratib menjelang maghrib, dan pembacaan Burdah.</p></div>
+        <div class="zh-box"><div class="zh-ico">🕌</div><h4>Pengajian Umum</h4><p>Kajian bersama ba'da maghrib untuk memperluas wawasan keislaman santri.</p></div>
+        <div class="zh-box"><div class="zh-ico">⚽</div><h4>Olahraga</h4><p>Olahraga sore setiap hari, seperti sepak bola dan sepak takraw, untuk menjaga kebugaran.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GELOMBANG -->
+  <section class="zh-sec" id="pendaftaran">
+    <div class="zh-wrap">
+      <div class="zh-head"><div><span class="zh-eyebrow">Formulir Resmi Online</span><h2 class="zh-h2">Penerimaan Santri Baru</h2>
+        <p class="zh-lead">Pilih gelombang pendaftaran yang sedang dibuka di bawah ini untuk memulai registrasi.</p></div>
+        <a class="zh-link" href="/info-psb">Pelajari Syarat &amp; Alur Pendaftaran →</a></div>
+      <div class="zh-gel" data-zh="gel-list"></div>
+    </div>
+  </section>
+
+  <!-- BERITA -->
+  <section class="zh-sec zh-alt" id="berita">
+    <div class="zh-wrap">
+      <div class="zh-head"><div><span class="zh-eyebrow">Warta Pesantren</span><h2 class="zh-h2">Kabar &amp; Informasi Terkini</h2></div>
+        <a class="zh-link" href="/blog">Lihat Semua Berita →</a></div>
+      <div class="zh-news" data-zh="news"><div class="zh-skel"></div><div class="zh-skel"></div><div class="zh-skel"></div></div>
+    </div>
+  </section>
+
+  <!-- GALERI -->
+  <section class="zh-sec" id="galeri">
+    <div class="zh-wrap">
+      <div class="zh-head"><div><span class="zh-eyebrow">Dokumentasi</span><h2 class="zh-h2">Galeri Kegiatan Santri</h2></div>
+        <a class="zh-link" href="/blog">Buka Galeri Foto →</a></div>
+      <div class="zh-gal" data-zh="gal"></div>
+    </div>
+  </section>
+
+  <a class="zh-wa" data-zh="wa" href="https://wa.me/6281354990841" target="_blank" rel="noopener">💬 <span>Tanya Panitia via WhatsApp</span></a>
+</div>
+
+<script>
+(function(){
+  /* ====== KONFIGURASI ====== */
+  var API_URL = 'GANTI_DENGAN_URL_WEB_APP_APPS_SCRIPT'; // https://script.google.com/macros/s/XXXX/exec
+  var FALLBACK = {
+    pengaturan:{tahun_ajaran:'2027/2028', wa_panitia:'6281354990841', pendaftaran_dibuka:'YA', santri_aktif:'180', santri_putra:'150', santri_putri:'30', tahun_berdiri:'2018'},
+    gelombang:[
+      {nama:'Penerimaan Santri Baru Gelombang 1', mulai:'2026-12-15', selesai:'2027-03-31', biaya:'GRATIS', keterangan:'Gelombang utama T.A. 2027/2028'},
+      {nama:'Penerimaan Santri Baru Gelombang 2', mulai:'2027-04-01', selesai:'2027-06-30', biaya:'GRATIS', keterangan:'Gelombang lanjutan'}
+    ],
+    program:[
+      {kode:'wusta', nama:'Diniyah Wusta (setingkat SMP/MTs)', kategori:'Pendidikan Diniyah', deskripsi:'Jenjang menengah pertama: ilmu agama dan ilmu pengetahuan umum terpadu.', buka:true},
+      {kode:'ulya', nama:'Diniyah Ulya (setingkat SMA/MA)', kategori:'Pendidikan Diniyah', deskripsi:'Jenjang menengah atas: pendalaman ilmu agama, kitab kuning, dan keislaman kontemporer.', buka:true},
+      {kode:'tahfidz', nama:'Tahfidz Al-Qur\'an', kategori:'Program Pesantren', deskripsi:'Program hafalan Al-Qur\'an dengan setoran dan muraja\'ah terbimbing.', buka:true}
+    ]
+  };
+  var UNGGULAN = [ // program pembinaan yang diikuti santri (bukan pilihan pendaftaran)
+    {nama:'Baca Kitab Kuning', deskripsi:'Menyingkap kearifan dari kitab-kitab turats, memperkaya jiwa dalam perjalanan beragama.'},
+    {nama:'Bahasa Arab', deskripsi:'Menguasai bahasa Arab untuk memperkaya spiritual dan memahami akar keilmuan Islam.'},
+    {nama:'Bahasa Inggris', deskripsi:'Keterampilan bahasa Inggris yang efektif untuk berperan aktif di dunia global.'}
+  ];
+  var JUMLAH_BERITA = 3, JUMLAH_GALERI = 7;
+  /* ========================= */
+
+  var s=document.currentScript, root=s&&s.getRootNode?s.getRootNode():document;
+  var R=(root.querySelector&&root.querySelector('#zhRoot'))||document.querySelector('#zhRoot'); if(!R) return;
+  function all(k){return R.querySelectorAll('[data-zh="'+k+'"]');}
+  function one(k){return R.querySelector('[data-zh="'+k+'"]');}
+  function set(k,v){all(k).forEach(function(el){el.textContent=v;});}
+  function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var BLN_ID=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  function fmt(ymd,short){var p=String(ymd||'').split('-');if(p.length!==3)return ymd;var b=BLN_ID[+p[1]-1];return (+p[2])+' '+(short?b.slice(0,3):b)+' '+p[0];}
+  function today(){return new Date(Date.now()+8*36e5).toISOString().slice(0,10);}
+  function stat(g){var t=today();return t<g.mulai?'segera':(t>g.selesai?'tutup':'buka');}
+
+  function render(cfg){
+    var pg=cfg.pengaturan||{};
+    var gel=(cfg.gelombang||[]).map(function(g){g.status=g.status||stat(g);return g;});
+    var dibuka=String(pg.pendaftaran_dibuka||'YA').toUpperCase()==='YA';
+    if(pg.tahun_ajaran) set('ta',pg.tahun_ajaran);
+    if(pg.wa_panitia) all('wa').forEach(function(a){a.href='https://wa.me/'+pg.wa_panitia+'?text='+encodeURIComponent('Assalamu\'alaikum Panitia PSB Pondok Pesantren Zubdatul Asrar NU Kota Parepare, saya ingin bertanya seputar informasi pendidikan dan pendaftaran.');});
+    [['st-aktif','santri_aktif'],['st-putra','santri_putra'],['st-putri','santri_putri'],['st-berdiri','tahun_berdiri']].forEach(function(x){if(pg[x[1]]) set(x[0],pg[x[1]]);});
+
+    /* Kartu pendaftaran hero */
+    var aktif=gel.filter(function(g){return g.status==='buka';})[0], next=gel.filter(function(g){return g.status==='segera';})[0];
+    var pill=one('reg-pill'), btn=one('reg-btn');
+    if(dibuka&&aktif){
+      pill.className='zh-pill buka'; pill.textContent='🟢 PENDAFTARAN DIBUKA';
+      set('reg-nama',aktif.nama); set('reg-batas',fmt(aktif.selesai)); set('reg-biaya',aktif.biaya||'-');
+    }else{
+      pill.className='zh-pill '+(next?'segera':'tutup'); pill.textContent=next?'⏳ SEGERA DIBUKA':'PENDAFTARAN DITUTUP';
+      set('reg-nama',next?next.nama:'Penerimaan Santri Baru');
+      set('reg-msg',next?'Pendaftaran akan dibuka pada '+fmt(next.mulai)+'. Siapkan berkas persyaratan dari sekarang.':'Belum ada gelombang yang dibuka. Pantau informasi terbaru atau hubungi panitia.');
+      set('reg-batas',next?'Dibuka '+fmt(next.mulai):'-'); set('reg-biaya',next?(next.biaya||'-'):'-');
+      btn.textContent='Pelajari Syarat & Alur'; btn.href='/info-psb';
+    }
+
+    /* Unit pendidikan */
+    var units=(cfg.program||[]).map(function(p){
+      return '<div class="zh-box"><span class="zh-cat">'+esc(p.kategori||'Program')+'</span><h4>'+esc(p.nama)+'</h4><p>'+esc(p.deskripsi||'')+'</p>'+
+        (p.buka!==false?'<a class="zh-link" href="/daftar?program='+encodeURIComponent(p.kode)+'">Daftar program ini →</a>':'<span style="color:#94a3b8;font-weight:700;font-size:14px">Belum dibuka</span>')+'</div>';
+    }).concat(UNGGULAN.map(function(p){
+      return '<div class="zh-box"><span class="zh-cat alt">Program Unggulan</span><h4>'+esc(p.nama)+'</h4><p>'+esc(p.deskripsi)+'</p><a class="zh-link" href="/info-psb">Lihat Syarat Pendaftaran →</a></div>';
+    }));
+    one('units').innerHTML=units.join('');
+
+    /* Gelombang */
+    one('gel-list').innerHTML=gel.length?gel.map(function(g){
+      var lbl={buka:'🟢 PENDAFTARAN BUKA',segera:'⏳ SEGERA DIBUKA',tutup:'DITUTUP'}[g.status];
+      var open=dibuka&&g.status==='buka';
+      return '<div class="zh-gcard is-'+g.status+'"><span class="zh-pill '+g.status+'">'+lbl+'</span><h4>'+esc(g.nama)+'</h4>'+
+        '<p style="color:#5b6b61;font-size:14px;margin:0 0 10px">'+esc(g.keterangan||'')+'</p>'+
+        '<div class="zh-kv"><span>Periode Pendaftaran</span><b>'+fmt(g.mulai,1)+' — '+fmt(g.selesai,1)+'</b></div>'+
+        '<div class="zh-kv"><span>Biaya Pendaftaran</span><b>'+esc(g.biaya||'-')+'</b></div>'+
+        (g.kuota?'<div class="zh-kv"><span>Kuota</span><b>'+esc(g.kuota)+' santri</b></div>':'')+
+        (open?'<a class="zh-btn zh-green" href="/daftar">Daftarkan Sekarang</a>':'')+
+        '<a class="zh-sub zh-link" style="display:block;text-align:center;margin-top:12px;font-size:14px" href="/info-psb">Pelajari Syarat &amp; Alur Pendaftaran</a></div>';
+    }).join(''):'<p style="color:#5b6b61">Jadwal gelombang akan segera diumumkan.</p>';
+  }
+
+  /* Berita & galeri: diambil dari blog Odoo di domain yang sama (/blog) */
+  function loadBlog(){
+    fetch('/blog',{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(h){
+      var d=new DOMParser().parseFromString(h,'text/html');
+      var posts=[].slice.call(d.querySelectorAll('article.o_wblog_post, .o_wblog_post')).map(function(a){
+        var t=a.querySelector('.o_blog_post_title'), cov=a.querySelector('.o_record_cover_image'), time=a.querySelector('time');
+        var folder=a.querySelector('.fa-folder-open'), teaser=a.querySelector('.o_wblog_normalize_font .mt-2, .mt-2.o_wblog_normalize_font, .o_wblog_post_teaser');
+        var bg=cov?(cov.getAttribute('style')||'').match(/url\((['"]?)(.*?)\1\)/):null;
+        return {title:t?t.textContent.trim():'', url:t?t.getAttribute('href'):'#', img:bg?bg[2]:'',
+          date:time?time.textContent.trim():'', cat:folder&&folder.parentElement?folder.parentElement.textContent.trim():'',
+          teaser:teaser?teaser.textContent.trim().replace(/\s+/g,' '):''};
+      }).filter(function(p){return p.title;});
+      var seen={}; posts=posts.filter(function(p){if(seen[p.url])return false;seen[p.url]=1;return true;});
+      one('news').innerHTML=posts.length?posts.slice(0,JUMLAH_BERITA).map(function(p){
+        return '<a class="zh-post" href="'+esc(p.url)+'"><div class="img" style="background-image:url(\''+esc(p.img)+'\')"></div><div class="bd">'+
+          '<div class="meta"><span>'+esc(p.cat||'Berita')+'</span> · '+esc(p.date)+'</div><h4>'+esc(p.title)+'</h4><p>'+esc(p.teaser)+'</p></div></a>';
+      }).join(''):'<p style="color:#5b6b61">Belum ada berita.</p>';
+      var pics=posts.filter(function(p){return p.img;}).slice(0,JUMLAH_GALERI);
+      var galSec=R.querySelector('#galeri'); if(galSec) galSec.style.display=pics.length?'':'none';
+      one('gal').innerHTML=pics.map(function(p){return '<a href="'+esc(p.url)+'" style="background-image:url(\''+esc(p.img)+'\')"><span>'+esc(p.title)+'</span></a>';}).join('');
+    }).catch(function(){var g=R.querySelector('#galeri'); if(g) g.style.display='none'; one('news').innerHTML='<p style="color:#5b6b61">Berita tidak dapat dimuat. <a class="zh-link" href="/blog">Buka halaman berita</a></p>';});
+  }
+
+  render(FALLBACK);
+  loadBlog();
+  if(API_URL.indexOf('script.google.com')>-1){
+    fetch(API_URL+'?action=config').then(function(r){return r.json();}).then(function(j){if(j&&j.ok) render(j);}).catch(function(){});
+  }
+})();
+</script>
+<!-- ============ /HOMEPAGE ============ -->

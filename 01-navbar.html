@@ -1,0 +1,72 @@
+<!-- ============ PMB ZUBDATUL ASRAR — NAVBAR (Embed Code) ============ -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+.zp-nav,.zp-nav *{box-sizing:border-box}
+.zp-nav{--g:#0e5a32;--g2:#08391f;--gold:#e2b33c;position:fixed;top:0;left:0;right:0;z-index:1030;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:rgba(8,57,31,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);transition:box-shadow .25s}
+.zp-nav.zp-scrolled{box-shadow:0 6px 24px rgba(0,0,0,.22)}
+.zp-nav-in{max-width:1280px;margin:0 auto;height:72px;padding:0 20px;display:flex;align-items:center;gap:24px}
+.zp-brand{display:flex;align-items:center;gap:12px;text-decoration:none!important;color:#fff!important;flex-shrink:0}
+.zp-brand img{height:46px;width:auto;background:#fff;border-radius:10px;padding:3px}
+.zp-brand b{display:block;font-size:15px;font-weight:800;letter-spacing:.2px;line-height:1.15}
+.zp-brand small{display:block;font-size:11.5px;color:var(--gold);font-weight:600;letter-spacing:.4px}
+.zp-menu{display:flex;align-items:center;gap:4px;margin-left:auto;list-style:none;padding:0;margin-top:0;margin-bottom:0}
+.zp-menu a{display:block;white-space:nowrap;padding:9px 11px;border-radius:8px;color:rgba(255,255,255,.86)!important;font-size:14px;font-weight:600;text-decoration:none!important;transition:background .2s,color .2s}
+.zp-menu a:hover,.zp-menu a.zp-active{background:rgba(255,255,255,.1);color:#fff!important}
+.zp-portal{border:1.5px solid rgba(255,255,255,.35)!important;margin-left:6px}
+.zp-cta{margin-left:8px;background:var(--gold)!important;color:var(--g2)!important;padding:10px 18px!important;border-radius:999px!important;font-weight:800!important;box-shadow:0 4px 14px rgba(226,179,60,.35)}
+.zp-cta:hover{filter:brightness(1.07)}
+.zp-burger{display:none;margin-left:auto;background:none;border:0;width:44px;height:44px;border-radius:10px;cursor:pointer;color:#fff}
+.zp-burger span{display:block;width:22px;height:2px;background:#fff;margin:5px auto;border-radius:2px;transition:.25s}
+.zp-nav.zp-open .zp-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.zp-nav.zp-open .zp-burger span:nth-child(2){opacity:0}
+.zp-nav.zp-open .zp-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.zp-nav-spacer{height:72px}
+@media (max-width:1279px){
+  .zp-burger{display:block}
+  .zp-menu{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;padding:10px 16px 18px;background:var(--g2);border-bottom:1px solid rgba(255,255,255,.08);display:none}
+  .zp-nav.zp-open .zp-menu{display:flex}
+  .zp-menu a{padding:12px 14px}
+  .zp-cta{margin:8px 0 0;text-align:center}
+  .zp-brand b{font-size:14px}
+}
+</style>
+
+<nav class="zp-nav" id="zpNav">
+  <div class="zp-nav-in">
+    <a class="zp-brand" href="/">
+      <img src="https://www.zubdatulasrar.sch.id/web/image/website/1/logo" alt="Logo Zubdatul Asrar">
+      <span><b>PSB Zubdatul Asrar</b><small>Ponpes NU Kota Parepare</small></span>
+    </a>
+    <button class="zp-burger" type="button" aria-label="Buka menu" id="zpBurger"><span></span><span></span><span></span></button>
+    <ul class="zp-menu">
+      <li><a href="/" data-zp-path="/">Beranda</a></li>
+      <li><a href="/#tentang">Profil Lembaga</a></li>
+      <li><a href="/#pendidikan">Pendidikan</a></li>
+      <li><a href="/info-psb" data-zp-path="/info-psb">Pendaftaran</a></li>
+      <li><a href="/blog" data-zp-path="/blog">Kabar &amp; Info</a></li>
+      <li><a href="/#galeri">Galeri</a></li>
+      <li><a class="zp-portal" href="/portal" data-zp-path="/portal">Portal Pendaftar</a></li>
+      <li><a class="zp-cta" href="/daftar" data-zp-path="/daftar">Daftar Sekarang</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="zp-nav-spacer"></div>
+
+<script>
+(function(){
+  var s=document.currentScript, root=s&&s.getRootNode?s.getRootNode():document;
+  function q(sel){return (root.querySelector&&root.querySelector(sel))||document.querySelector(sel);}
+  var nav=q('#zpNav'); if(!nav) return;
+  var burger=nav.querySelector('#zpBurger');
+  burger.addEventListener('click',function(){nav.classList.toggle('zp-open');});
+  nav.querySelectorAll('.zp-menu a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('zp-open');});});
+  var path=location.pathname.replace(/\/$/,'')||'/';
+  nav.querySelectorAll('[data-zp-path]').forEach(function(a){
+    var p=a.getAttribute('data-zp-path').split('#')[0].replace(/\/$/,'')||'/';
+    if(p===path && !a.classList.contains('zp-cta')) a.classList.add('zp-active');
+  });
+  function onScroll(){nav.classList.toggle('zp-scrolled',window.scrollY>8);}
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+<!-- ============ /NAVBAR ============ -->
