@@ -1,0 +1,210 @@
+<!-- ============ PSB ZUBDATUL ASRAR — ADMIN PSB (Embed Code, halaman /admin-psb) ============ -->
+<!-- PENTING: di Odoo set halaman ini ke Visibility "Restricted Group" (Internal User) dan jangan dimasukkan ke menu. -->
+<!-- Isi API_URL di bagian script paling bawah dengan URL Web App Google Apps Script (/exec) -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+.za,.za *{box-sizing:border-box}
+.za{--g:#0e5a32;--g2:#08391f;--g3:#e8f3ec;--gold:#e2b33c;--ink:#14231a;--mut:#5b6b61;--line:#dbe6de;--err:#b42318;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);line-height:1.55;background:#f4f9f5;min-height:80vh;padding:36px 20px 70px}
+.za a{text-decoration:none!important}
+.za-wrap{max-width:1040px;margin:0 auto}
+.za-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.za-top h1{font-size:26px;font-weight:800;margin:0}
+.za-top p{margin:0;color:var(--mut);font-size:14px}
+.za-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:18px}
+.za-card h2{font-size:17px;font-weight:800;margin:0 0 4px}
+.za-card .d{color:var(--mut);font-size:14px;margin:0 0 16px}
+.za label{display:block;font-size:13.5px;font-weight:700;margin:0 0 6px}
+.za input[type=text],.za input[type=password]{width:100%;font:inherit;font-size:15px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;outline:0}
+.za input:focus{border-color:var(--g);box-shadow:0 0 0 4px rgba(14,90,50,.12)}
+.za-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.za-row>div{flex:1;min-width:200px}
+.za-chk{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600!important;margin:12px 0 0!important;cursor:pointer}
+.za-chk input{width:18px;height:18px;accent-color:var(--g)}
+.za-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font:inherit;font-weight:800;font-size:14.5px;border:0;cursor:pointer;white-space:nowrap}
+.za-btn:disabled{opacity:.55;cursor:not-allowed}
+.za-pri{background:var(--g);color:#fff!important}.za-gold{background:var(--gold);color:var(--g2)!important}
+.za-sec{background:#eef3ef;color:var(--ink)!important}.za-red{background:#b42318;color:#fff!important}
+.za-out{background:#fff;color:var(--g)!important;border:1.5px solid var(--g)}
+.za-alert{display:none;margin-top:14px;padding:12px 15px;border-radius:12px;font-size:14.3px;font-weight:600}
+.za-alert.err{display:block;background:#fef3f2;color:var(--err);border:1px solid #fecdca}
+.za-alert.ok{display:block;background:#ecfdf3;color:#067647;border:1px solid #abefc6}
+.za-alert.info{display:block;background:#eff8ff;color:#175cd3;border:1px solid #b2ddff}
+.za-spin{width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:zas .8s linear infinite}
+@keyframes zas{to{transform:rotate(360deg)}}
+.za-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.za-kpi div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.za-kpi small{display:block;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}
+.za-kpi b{display:block;font-size:26px;font-weight:800;color:var(--g);margin-top:4px;line-height:1.2}
+.za-kpi .on{color:#067647}.za-kpi .off{color:#b42318}
+.za-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.za-bars div{margin-bottom:10px;font-size:14px}
+.za-bars .t{display:flex;justify-content:space-between;margin-bottom:4px}
+.za-bars .b{height:8px;background:#eef3ef;border-radius:99px;overflow:hidden}
+.za-bars .b i{display:block;height:100%;background:var(--g);border-radius:99px}
+.za-table{width:100%;border-collapse:collapse;font-size:14px}
+.za-table th{text-align:left;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.6px;padding:8px 10px;border-bottom:1.5px solid var(--line)}
+.za-table td{padding:10px;border-bottom:1px solid #edf2ee}
+.za-table a{color:var(--g)!important;font-weight:700}
+.za-tag{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;background:#dcfce7;color:#166534}
+.za-new{border:2px dashed var(--gold);background:#fffdf5}
+.za-steps{margin:0 0 14px;padding-left:20px;color:#3d4c43;font-size:14px}
+.za-steps li{margin-bottom:4px}
+.za-confirm{display:none;margin-top:14px;background:#fef3f2;border:1px solid #fecdca;border-radius:12px;padding:14px}
+.za-confirm.on{display:block}
+@media (max-width:800px){.za-kpi{grid-template-columns:1fr 1fr}.za-2{grid-template-columns:1fr}}
+</style>
+
+<div class="za" id="zaRoot">
+  <div class="za-wrap">
+    <div class="za-top">
+      <div><h1>⚙️ Admin PSB</h1><p>Pengelolaan tahun ajaran &amp; pendaftaran — Ponpes Zubdatul Asrar NU Kota Parepare</p></div>
+      <button type="button" class="za-btn za-sec" data-za="logout" style="display:none">Keluar</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="za-card" data-za="login">
+      <h2>Masuk dengan Token Admin</h2>
+      <p class="d">Token dibuat saat fungsi <code>setup()</code> dijalankan di Apps Script (lihat Execution log, atau jalankan <code>tampilkanTokenAdmin()</code>).</p>
+      <form data-za="lform" class="za-row">
+        <div><label>Token Admin</label><input type="password" name="token" autocomplete="off" required></div>
+        <button class="za-btn za-pri" type="submit" data-za="lbtn">Masuk</button>
+      </form>
+      <label class="za-chk"><input type="checkbox" data-za="remember"> Ingat token di browser ini</label>
+      <div class="za-alert" data-za="lalert"></div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div data-za="dash" style="display:none">
+      <div class="za-kpi">
+        <div><small>Tahun Ajaran Aktif</small><b data-za="ta">-</b></div>
+        <div><small>Total Pendaftar</small><b data-za="total">0</b></div>
+        <div><small>Status Pendaftaran</small><b data-za="buka">-</b></div>
+        <div><small>Diterima</small><b data-za="diterima">0</b></div>
+      </div>
+
+      <div class="za-card">
+        <div class="za-row" style="justify-content:space-between;align-items:center">
+          <div><h2>Data Tahun Ajaran Aktif</h2><p class="d" style="margin:0">Verifikasi dan ubah status pendaftar langsung di Google Sheets.</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;flex:0 1 auto;min-width:0">
+            <a class="za-btn za-pri" data-za="ss" href="#" target="_blank" rel="noopener">📊 Buka Spreadsheet</a>
+            <a class="za-btn za-out" data-za="folder" href="#" target="_blank" rel="noopener">📁 Folder Berkas</a>
+            <button type="button" class="za-btn za-sec" data-za="toggle">-</button>
+          </div>
+        </div>
+        <div class="za-alert" data-za="talert"></div>
+      </div>
+
+      <div class="za-2">
+        <div class="za-card"><h2>Per Status</h2><div class="za-bars" data-za="st"></div></div>
+        <div class="za-card"><h2>Per Program</h2><div class="za-bars" data-za="pg"></div></div>
+      </div>
+
+      <!-- GENERATE TAHUN AJARAN BARU -->
+      <div class="za-card za-new">
+        <h2>🗓️ Generate Tahun Ajaran Baru</h2>
+        <p class="d">Satu klik untuk menyiapkan PSB tahun berikutnya tanpa membuat file manual.</p>
+        <ol class="za-steps">
+          <li>Membuat <b>spreadsheet baru</b> "PSB Zubdatul Asrar YYYY-YYYY" dan <b>folder berkas baru</b> di Google Drive.</li>
+          <li>Menyalin sheet Program dan Pengaturan, serta Gelombang dengan tanggal otomatis <b>+1 tahun</b>.</li>
+          <li>Menutup pendaftaran tahun lama dan menjadikan tahun baru <b>aktif</b> di website (URL Web App tetap sama).</li>
+          <li>Data pendaftar tahun lama tetap tersimpan di arsip di bawah.</li>
+        </ol>
+        <div class="za-row">
+          <div><label>Tahun Ajaran Baru</label><input type="text" data-za="newta" placeholder="2028/2029" pattern="\d{4}/\d{4}"></div>
+          <button type="button" class="za-btn za-gold" data-za="gen">Generate Tahun Ajaran Baru</button>
+        </div>
+        <label class="za-chk"><input type="checkbox" data-za="openNow"> Langsung buka pendaftaran tahun baru (jika tidak dicentang, buka manual setelah cek tanggal gelombang)</label>
+        <div class="za-confirm" data-za="confirm">
+          <b>Yakin membuat tahun ajaran <span data-za="cta"></span>?</b>
+          <p style="margin:4px 0 12px;font-size:14px">Pendaftaran tahun <span data-za="cold"></span> akan ditutup dan website beralih ke tahun ajaran baru. Langkah ini tidak membatalkan data lama.</p>
+          <button type="button" class="za-btn za-red" data-za="yes">Ya, Generate Sekarang</button>
+          <button type="button" class="za-btn za-sec" data-za="no">Batal</button>
+        </div>
+        <div class="za-alert" data-za="galert"></div>
+      </div>
+
+      <div class="za-card">
+        <h2>Arsip Tahun Ajaran</h2>
+        <table class="za-table"><thead><tr><th>Tahun Ajaran</th><th>Dibuat</th><th>Spreadsheet</th><th>Berkas</th></tr></thead><tbody data-za="arsip"></tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ====== KONFIGURASI ====== */
+  var API_URL = 'GANTI_DENGAN_URL_WEB_APP_APPS_SCRIPT'; // https://script.google.com/macros/s/XXXX/exec
+  /* ========================= */
+  var s=document.currentScript, root=s&&s.getRootNode?s.getRootNode():document;
+  var R=(root.querySelector&&root.querySelector('#zaRoot'))||document.querySelector('#zaRoot'); if(!R) return;
+  function $(k){return R.querySelector('[data-za="'+k+'"]');}
+  function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function msg(el,t,c){el.className='za-alert '+(c||'err');el.textContent=t;}
+  function clr(el){el.className='za-alert';el.textContent='';}
+  function spin(b,t){b.disabled=true;b.dataset.t=b.textContent;b.innerHTML='<span class="za-spin"></span> '+t;}
+  function unspin(b){b.disabled=false;b.textContent=b.dataset.t||b.textContent;}
+  var TOKEN=null, INFO=null, KEY='zp_admin_token';
+  function post(body){body.token=TOKEN;return fetch(API_URL,{method:'POST',body:JSON.stringify(body)}).then(function(r){return r.json();});}
+
+  function bars(el,obj){
+    var keys=Object.keys(obj||{}), max=Math.max.apply(null,[1].concat(keys.map(function(k){return obj[k];})));
+    el.innerHTML=keys.length?keys.sort(function(a,b){return obj[b]-obj[a];}).map(function(k){
+      return '<div><div class="t"><span>'+esc(k)+'</span><b>'+obj[k]+'</b></div><div class="b"><i style="width:'+Math.round(obj[k]/max*100)+'%"></i></div></div>';
+    }).join(''):'<p style="color:#5b6b61;font-size:14px;margin:0">Belum ada pendaftar.</p>';
+  }
+  function render(j){
+    INFO=j; $('login').style.display='none'; $('dash').style.display='block'; $('logout').style.display='';
+    $('ta').textContent=j.tahun_ajaran; $('total').textContent=j.total;
+    var b=$('buka'); b.textContent=j.pendaftaran_dibuka?'DIBUKA':'DITUTUP'; b.className=j.pendaftaran_dibuka?'on':'off';
+    $('diterima').textContent=(j.per_status&&j.per_status['Diterima'])||0;
+    $('ss').href=j.spreadsheet_url; $('folder').href=j.folder_url||'#';
+    $('toggle').textContent=j.pendaftaran_dibuka?'🔒 Tutup Pendaftaran':'🔓 Buka Pendaftaran';
+    bars($('st'),j.per_status); bars($('pg'),j.per_program);
+    $('newta').value=j.usulan_ta_baru||'';
+    $('arsip').innerHTML=(j.arsip||[]).map(function(a){
+      return '<tr><td><b>'+esc(a.ta)+'</b> '+(a.ta===j.tahun_ajaran?'<span class="za-tag">AKTIF</span>':'')+'</td><td>'+esc(a.dibuat||'-')+'</td>'+
+        '<td><a href="'+esc(a.url)+'" target="_blank" rel="noopener">Buka</a></td>'+
+        '<td>'+(a.folder_id?'<a href="https://drive.google.com/drive/folders/'+esc(a.folder_id)+'" target="_blank" rel="noopener">Folder</a>':'-')+'</td></tr>';
+    }).join('')||'<tr><td colspan="4" style="color:#5b6b61">Belum ada arsip.</td></tr>';
+  }
+
+  function login(t,silent){
+    if(API_URL.indexOf('script.google.com')<0){msg($('lalert'),'API_URL belum diisi di embed code halaman ini.');return;}
+    TOKEN=t; var b=$('lbtn'); spin(b,'Memeriksa…'); clr($('lalert'));
+    post({action:'admin_info'}).then(function(j){
+      if(!j.ok) throw new Error(j.message);
+      try{ if($('remember').checked||localStorage.getItem(KEY)) localStorage.setItem(KEY,t); }catch(e){}
+      render(j);
+    }).catch(function(e){TOKEN=null; try{localStorage.removeItem(KEY);}catch(x){} if(!silent) msg($('lalert'),e.message||'Gagal terhubung.');})
+      .then(function(){unspin(b);});
+  }
+  $('lform').addEventListener('submit',function(e){e.preventDefault();var t=this.token.value.trim();if(t)login(t);});
+  $('logout').addEventListener('click',function(){TOKEN=null;try{localStorage.removeItem(KEY);}catch(e){}$('dash').style.display='none';$('login').style.display='block';this.style.display='none';$('lform').reset();});
+
+  $('toggle').addEventListener('click',function(){
+    var b=this, buka=!INFO.pendaftaran_dibuka; spin(b,'Menyimpan…'); clr($('talert'));
+    post({action:'set_buka',buka:buka}).then(function(j){if(!j.ok)throw new Error(j.message);render(j);msg($('talert'),j.message,'ok');})
+      .catch(function(e){render(INFO);msg($('talert'),e.message);}).then(function(){b.disabled=false;});
+  });
+
+  $('gen').addEventListener('click',function(){
+    var ta=$('newta').value.trim(); clr($('galert'));
+    if(!/^\d{4}\/\d{4}$/.test(ta)){msg($('galert'),'Format tahun ajaran harus YYYY/YYYY, contoh 2028/2029.');return;}
+    $('cta').textContent=ta; $('cold').textContent=INFO.tahun_ajaran; $('confirm').classList.add('on');
+  });
+  $('no').addEventListener('click',function(){$('confirm').classList.remove('on');});
+  $('yes').addEventListener('click',function(){
+    var b=this, ta=$('newta').value.trim(); spin(b,'Membuat spreadsheet…');
+    msg($('galert'),'Sedang membuat spreadsheet dan folder baru di Google Drive, mohon tunggu ±10–30 detik…','info');
+    post({action:'tahun_baru',ta:ta,buka:$('openNow').checked}).then(function(j){
+      if(!j.ok) throw new Error(j.message);
+      $('confirm').classList.remove('on'); render(j);
+      msg($('galert'),'✅ '+j.message+' Periksa tanggal gelombang di spreadsheet baru sebelum membuka pendaftaran.','ok');
+    }).catch(function(e){msg($('galert'),'Gagal: '+e.message);}).then(function(){unspin(b);});
+  });
+
+  try{var saved=localStorage.getItem(KEY); if(saved){$('remember').checked=true;login(saved,true);}}catch(e){}
+})();
+</script>
+<!-- ============ /ADMIN PSB ============ -->

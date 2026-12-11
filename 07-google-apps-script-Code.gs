@@ -9,6 +9,9 @@
  *   POST {action:'daftar', data, files, hp}             -> simpan pendaftar, return nomor
  *   POST {action:'portal', no, tgl}                     -> login portal (nomor + tanggal lahir)
  *   POST {action:'upload', no, tgl, files}              -> unggah berkas susulan dari portal
+ *   POST {action:'admin_info', token}                   -> ringkasan untuk halaman Admin PSB
+ *   POST {action:'tahun_baru', token, ta?, buka?}        -> buat spreadsheet + folder tahun ajaran baru
+ *   POST {action:'set_buka', token, buka}               -> buka/tutup pendaftaran
  *
  * Langkah awal: buka spreadsheet baru → Extensions → Apps Script → tempel file ini →
  * jalankan fungsi setup() sekali → Deploy sebagai Web App (Execute as: Me, Access: Anyone).
@@ -56,10 +59,58 @@ const META = ['Timestamp', 'Nomor Pendaftaran', 'Tahun Ajaran', 'Gelombang', 'St
 const STATUS_LIST = ['Menunggu Verifikasi', 'Berkas Kurang', 'Terverifikasi', 'Diterima', 'Tidak Diterima', 'Mengundurkan Diri'];
 
 /* =============================== SETUP =============================== */
+const DEFAULT_GELOMBANG = [
+  ['Penerimaan Santri Baru Gelombang 1', '2026-12-15', '2027-03-31', 'GRATIS', '', 'Gelombang utama'],
+  ['Penerimaan Santri Baru Gelombang 2', '2027-04-01', '2027-06-30', 'GRATIS', '', 'Gelombang lanjutan'],
+];
+const DEFAULT_PROGRAM = [
+  ['wusta', 'Diniyah Wusta (setingkat SMP/MTs)', 'Pendidikan Diniyah', 'Jenjang menengah pertama: ilmu agama dan ilmu pengetahuan umum terpadu.', 'YA'],
+  ['ulya', 'Diniyah Ulya (setingkat SMA/MA)', 'Pendidikan Diniyah', 'Jenjang menengah atas: pendalaman ilmu agama, kitab kuning, dan keislaman kontemporer.', 'YA'],
+  ['tahfidz', 'Tahfidz Al-Qur\'an', 'Program Pesantren', 'Program hafalan Al-Qur\'an dengan setoran dan muraja\'ah terbimbing.', 'YA'],
+];
+const DEFAULT_PENGATURAN = [
+  ['tahun_ajaran', '2027/2028', 'Tampil di website & nomor pendaftaran'],
+  ['prefix_nomor', 'ZA', 'Awalan nomor, contoh ZA-2027-0001'],
+  ['pendaftaran_dibuka', 'YA', 'YA / TIDAK — saklar utama formulir'],
+  ['wa_panitia', '6281354990841', 'Format 62xxx tanpa + / spasi'],
+  ['email_panitia', '', 'Notifikasi pendaftar baru (kosongkan jika tidak perlu)'],
+  ['santri_aktif', '180', 'Statistik homepage'],
+  ['santri_putra', '150', 'Statistik homepage'],
+  ['santri_putri', '30', 'Statistik homepage'],
+  ['tahun_berdiri', '2018', 'Statistik homepage'],
+  ['pengumuman_umum', '', 'Tampil di Portal Pendaftar untuk semua pendaftar'],
+];
+
+/**
+ * Jalankan SEKALI dari editor Apps Script (spreadsheet tahun ajaran pertama).
+ * Membuat sheet, folder Drive, dan token admin (lihat di Execution log).
+ */
 function setup() {
   const ss = SpreadsheetApp.getActive();
-  const headers = META.concat(FIELDS.map(f => f[0]), ['Folder Berkas'], FILES.map(f => f[0]));
+  const props = PropertiesService.getScriptProperties();
+  initSpreadsheet_(ss, DEFAULT_GELOMBANG, DEFAULT_PROGRAM, DEFAULT_PENGATURAN);
+  const ta = DEFAULT_PENGATURAN[0][1];
+  const parent = getParentFolder_();
+  const folder = parent.createFolder('Berkas PSB ' + ta.replace('/', '-'));
+  try { DriveApp.getFileById(ss.getId()).moveTo(parent); } catch (e) {}
+  props.setProperty('ACTIVE_SS_ID', ss.getId());
+  props.setProperty('FOLDER_ID', folder.getId());
+  props.setProperty('ARSIP', JSON.stringify([{ ta: ta, ss_id: ss.getId(), url: ss.getUrl(), folder_id: folder.getId(), dibuat: now_() }]));
+  if (!props.getProperty('ADMIN_TOKEN')) props.setProperty('ADMIN_TOKEN', Utilities.getUuid().replace(/-/g, '').slice(0, 20));
+  Logger.log('Setup selesai.\nSpreadsheet aktif: ' + ss.getUrl() + '\nFolder berkas: ' + folder.getUrl() +
+    '\nTOKEN ADMIN (simpan, dipakai di halaman Admin PSB): ' + props.getProperty('ADMIN_TOKEN'));
+}
 
+/** Menampilkan ulang / mengganti token admin dari editor Apps Script. */
+function tampilkanTokenAdmin() { Logger.log(PropertiesService.getScriptProperties().getProperty('ADMIN_TOKEN')); }
+function gantiTokenAdmin() {
+  const t = Utilities.getUuid().replace(/-/g, '').slice(0, 20);
+  PropertiesService.getScriptProperties().setProperty('ADMIN_TOKEN', t);
+  Logger.log('Token admin baru: ' + t);
+}
+
+function initSpreadsheet_(ss, gelombang, program, pengaturan) {
+  const headers = META.concat(FIELDS.map(f => f[0]), ['Folder Berkas'], FILES.map(f => f[0]));
   const sh = ss.getSheetByName(SH_PENDAFTAR) || ss.insertSheet(SH_PENDAFTAR);
   if (sh.getLastRow() === 0) {
     sh.appendRow(headers);
@@ -69,47 +120,30 @@ function setup() {
     sh.getRange(2, headers.indexOf('Status') + 1, 3000, 1).setDataValidation(
       SpreadsheetApp.newDataValidation().requireValueInList(STATUS_LIST, true).build());
   }
-
   const g = ss.getSheetByName(SH_GELOMBANG) || ss.insertSheet(SH_GELOMBANG);
   if (g.getLastRow() === 0) {
     g.appendRow(['Nama Gelombang', 'Mulai (YYYY-MM-DD)', 'Selesai (YYYY-MM-DD)', 'Biaya Pendaftaran', 'Kuota', 'Keterangan']);
-    g.appendRow(['Penerimaan Santri Baru Gelombang 1', '2026-12-15', '2027-03-31', 'GRATIS', '', 'Gelombang utama T.A. 2027/2028']);
-    g.appendRow(['Penerimaan Santri Baru Gelombang 2', '2027-04-01', '2027-06-30', 'GRATIS', '', 'Gelombang lanjutan']);
-    g.getRange(1, 1, 1, 6).setFontWeight('bold');
     g.getRange(2, 1, 100, 6).setNumberFormat('@');
+    gelombang.forEach(r => g.appendRow(r.map(String)));
+    g.getRange(1, 1, 1, 6).setFontWeight('bold');
   }
-
   const pr = ss.getSheetByName(SH_PROGRAM) || ss.insertSheet(SH_PROGRAM);
   if (pr.getLastRow() === 0) {
     pr.appendRow(['Kode', 'Nama Program (tampil di formulir)', 'Kategori', 'Deskripsi', 'Buka Pendaftaran (YA/TIDAK)']);
-    [
-      ['wusta', 'Diniyah Wusta (setingkat SMP/MTs)', 'Pendidikan Diniyah', 'Jenjang menengah pertama: ilmu agama dan ilmu pengetahuan umum terpadu.', 'YA'],
-      ['ulya', 'Diniyah Ulya (setingkat SMA/MA)', 'Pendidikan Diniyah', 'Jenjang menengah atas: pendalaman ilmu agama, kitab kuning, dan keislaman kontemporer.', 'YA'],
-      ['tahfidz', 'Tahfidz Al-Qur\'an', 'Program Pesantren', 'Program hafalan Al-Qur\'an dengan setoran dan muraja\'ah terbimbing.', 'YA'],
-    ].forEach(r => pr.appendRow(r));
+    program.forEach(r => pr.appendRow(r.map(String)));
     pr.getRange(1, 1, 1, 5).setFontWeight('bold');
   }
-
   const p = ss.getSheetByName(SH_PENGATURAN) || ss.insertSheet(SH_PENGATURAN);
   if (p.getLastRow() === 0) {
     p.appendRow(['Kunci', 'Nilai', 'Keterangan']);
-    [
-      ['tahun_ajaran', '2027/2028', 'Tampil di website & nomor pendaftaran'],
-      ['prefix_nomor', 'ZA', 'Awalan nomor, contoh ZA-2027-0001'],
-      ['pendaftaran_dibuka', 'YA', 'YA / TIDAK — saklar utama formulir'],
-      ['wa_panitia', '6281354990841', 'Format 62xxx tanpa + / spasi'],
-      ['email_panitia', '', 'Notifikasi pendaftar baru (kosongkan jika tidak perlu)'],
-      ['santri_aktif', '180', 'Statistik homepage'],
-      ['santri_putra', '150', 'Statistik homepage'],
-      ['santri_putri', '30', 'Statistik homepage'],
-      ['tahun_berdiri', '2018', 'Statistik homepage'],
-      ['pengumuman_umum', '', 'Tampil di Portal Pendaftar untuk semua pendaftar'],
-    ].forEach(r => p.appendRow(r));
-    p.getRange(1, 1, 1, 3).setFontWeight('bold');
     p.getRange(2, 2, 100, 1).setNumberFormat('@');
+    pengaturan.forEach(r => p.appendRow(r.map(String)));
+    p.getRange(1, 1, 1, 3).setFontWeight('bold');
   }
-  const root = getRootFolder_();
-  Logger.log('Setup selesai. Folder berkas: ' + root.getUrl());
+  // hapus sheet kosong bawaan ("Sheet1"/"Lembar1") bila ada
+  ss.getSheets().forEach(x => {
+    if ([SH_PENDAFTAR, SH_GELOMBANG, SH_PROGRAM, SH_PENGATURAN].indexOf(x.getName()) < 0 && x.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(x);
+  });
 }
 
 /* =============================== HTTP =============================== */
@@ -128,6 +162,9 @@ function doPost(e) {
       case 'daftar': return json_(daftar_(body));
       case 'portal': return json_(portal_(body.no, body.tgl));
       case 'upload': return json_(uploadSusulan_(body));
+      case 'admin_info': return json_(adminInfo_(body));
+      case 'tahun_baru': return json_(tahunBaru_(body));
+      case 'set_buka': return json_(setBuka_(body));
       default: return json_({ ok: false, message: 'Aksi tidak dikenal' });
     }
   } catch (err) { return json_({ ok: false, message: err.message }); }
@@ -160,7 +197,7 @@ function daftar_(body) {
   const lock = LockService.getScriptLock();
   lock.waitLock(30000);
   try {
-    const sh = SpreadsheetApp.getActive().getSheetByName(SH_PENDAFTAR);
+    const sh = ss_().getSheetByName(SH_PENDAFTAR);
     const headers = headers_(sh);
     const rows = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, headers.length).getDisplayValues() : [];
     const H = n => headers.indexOf(n);
@@ -197,7 +234,7 @@ function findRow_(no, tgl) {
   no = String(no || '').trim().toUpperCase();
   tgl = String(tgl || '').trim();
   if (!no || !tgl) return null;
-  const sh = SpreadsheetApp.getActive().getSheetByName(SH_PENDAFTAR);
+  const sh = ss_().getSheetByName(SH_PENDAFTAR);
   if (sh.getLastRow() < 2) return null;
   const headers = headers_(sh);
   const vals = sh.getRange(2, 1, sh.getLastRow() - 1, headers.length).getDisplayValues();
@@ -247,7 +284,7 @@ function uploadSusulan_(body) {
 
 /* =============================== CONFIG =============================== */
 function fullConfig_() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = ss_();
   const pengaturan = {};
   const p = ss.getSheetByName(SH_PENGATURAN);
   if (p && p.getLastRow() > 1) p.getRange(2, 1, p.getLastRow() - 1, 2).getDisplayValues()
@@ -278,6 +315,120 @@ function publicConfig_() {
   return c;
 }
 
+/* =============================== ADMIN (dipanggil dari halaman Admin PSB di Odoo) =============================== */
+function auth_(token) {
+  const cache = CacheService.getScriptCache();
+  const fails = Number(cache.get('admin_fails') || 0);
+  if (fails >= 10) throw new Error('Terlalu banyak percobaan token salah. Coba lagi 15 menit lagi.');
+  const real = PropertiesService.getScriptProperties().getProperty('ADMIN_TOKEN');
+  if (!real || String(token || '') !== real) {
+    cache.put('admin_fails', String(fails + 1), 900);
+    throw new Error('Token admin salah.');
+  }
+}
+
+function adminInfo_(body) {
+  auth_(body.token);
+  const props = PropertiesService.getScriptProperties();
+  const ss = ss_();
+  const cfg = fullConfig_();
+  const sh = ss.getSheetByName(SH_PENDAFTAR);
+  const headers = headers_(sh);
+  const rows = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, headers.length).getDisplayValues() : [];
+  const per = (col) => rows.reduce((o, r) => { const k = r[headers.indexOf(col)] || '-'; o[k] = (o[k] || 0) + 1; return o; }, {});
+  const folderId = props.getProperty('FOLDER_ID');
+  return {
+    ok: true,
+    tahun_ajaran: cfg.pengaturan.tahun_ajaran || '',
+    pendaftaran_dibuka: String(cfg.pengaturan.pendaftaran_dibuka).toUpperCase() === 'YA',
+    spreadsheet_url: ss.getUrl(),
+    folder_url: folderId ? 'https://drive.google.com/drive/folders/' + folderId : '',
+    total: rows.length,
+    per_status: per('Status'),
+    per_program: per('Pilihan Program'),
+    per_gelombang: per('Gelombang'),
+    gelombang: cfg.gelombang,
+    usulan_ta_baru: nextTa_(cfg.pengaturan.tahun_ajaran),
+    arsip: JSON.parse(props.getProperty('ARSIP') || '[]').slice().reverse(),
+  };
+}
+
+/** Membuat spreadsheet + folder berkas tahun ajaran baru, menyalin Program/Pengaturan/Gelombang (tanggal +1 tahun). */
+function tahunBaru_(body) {
+  auth_(body.token);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const old = ss_();
+    const cfg = fullConfig_();
+    const curTa = cfg.pengaturan.tahun_ajaran || '';
+    let ta = String(body.ta || '').trim() || nextTa_(curTa);
+    if (!/^\d{4}\/\d{4}$/.test(ta) || Number(ta.slice(5)) !== Number(ta.slice(0, 4)) + 1)
+      throw new Error('Format tahun ajaran harus YYYY/YYYY berurutan, contoh 2028/2029.');
+    const arsip = JSON.parse(props.getProperty('ARSIP') || '[]');
+    if (arsip.some(a => a.ta === ta)) throw new Error('Spreadsheet tahun ajaran ' + ta + ' sudah pernah dibuat.');
+    const curStart = Number((curTa.match(/\d{4}/) || [Number(ta.slice(0, 4)) - 1])[0]);
+    const shift = Number(ta.slice(0, 4)) - curStart;
+
+    const read = (name, n) => {
+      const sh = old.getSheetByName(name);
+      return sh && sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, n).getDisplayValues().filter(r => r[0]) : [];
+    };
+    const swapTa = v => curTa ? String(v).split(curTa).join(ta) : String(v);
+    const gel = read(SH_GELOMBANG, 6).map(r => [swapTa(r[0]), shiftYmd_(toYmd_(r[1]), shift), shiftYmd_(toYmd_(r[2]), shift), r[3], r[4], swapTa(r[5])]);
+    const prog = read(SH_PROGRAM, 5);
+    const peng = read(SH_PENGATURAN, 3).map(r => {
+      if (r[0] === 'tahun_ajaran') return [r[0], ta, r[2]];
+      if (r[0] === 'pendaftaran_dibuka') return [r[0], body.buka ? 'YA' : 'TIDAK', r[2]];
+      if (r[0] === 'pengumuman_umum') return [r[0], '', r[2]];
+      return r;
+    });
+
+    const parent = getParentFolder_();
+    const ss = SpreadsheetApp.create('PSB Zubdatul Asrar ' + ta.replace('/', '-'));
+    DriveApp.getFileById(ss.getId()).moveTo(parent);
+    initSpreadsheet_(ss, gel.length ? gel : DEFAULT_GELOMBANG, prog.length ? prog : DEFAULT_PROGRAM, peng.length ? peng : DEFAULT_PENGATURAN);
+    const folder = parent.createFolder('Berkas PSB ' + ta.replace('/', '-'));
+
+    if (body.tutup_lama !== false) setPengaturan_(old, 'pendaftaran_dibuka', 'TIDAK');
+    if (!arsip.some(a => a.ss_id === old.getId()))
+      arsip.push({ ta: curTa, ss_id: old.getId(), url: old.getUrl(), folder_id: props.getProperty('FOLDER_ID') || '', dibuat: '' });
+    arsip.push({ ta: ta, ss_id: ss.getId(), url: ss.getUrl(), folder_id: folder.getId(), dibuat: now_() });
+    props.setProperties({ ACTIVE_SS_ID: ss.getId(), FOLDER_ID: folder.getId(), ARSIP: JSON.stringify(arsip) });
+
+    return Object.assign(adminInfo_(body), { message: 'Tahun ajaran ' + ta + ' berhasil dibuat dan sekarang aktif.' });
+  } finally { lock.releaseLock(); }
+}
+
+function setBuka_(body) {
+  auth_(body.token);
+  setPengaturan_(ss_(), 'pendaftaran_dibuka', body.buka ? 'YA' : 'TIDAK');
+  return Object.assign(adminInfo_(body), { message: body.buka ? 'Pendaftaran dibuka.' : 'Pendaftaran ditutup.' });
+}
+
+function setPengaturan_(ss, key, val) {
+  const p = ss.getSheetByName(SH_PENGATURAN);
+  if (!p) return;
+  const vals = p.getLastRow() > 1 ? p.getRange(2, 1, p.getLastRow() - 1, 1).getDisplayValues() : [];
+  const i = vals.findIndex(r => r[0] === key);
+  if (i > -1) p.getRange(i + 2, 2).setValue(val); else p.appendRow([key, val, '']);
+}
+
+function nextTa_(ta) {
+  const m = String(ta || '').match(/(\d{4})\D+(\d{4})/);
+  return m ? (Number(m[1]) + 1) + '/' + (Number(m[2]) + 1) : '';
+}
+
+function shiftYmd_(ymd, years) {
+  const m = String(ymd).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m || !years) return ymd;
+  const y = Number(m[1]) + years;
+  let d = m[3];
+  if (m[2] === '02' && d === '29' && !((y % 4 === 0 && y % 100 !== 0) || y % 400 === 0)) d = '28';
+  return y + '-' + m[2] + '-' + d;
+}
+
 /* =============================== UTIL =============================== */
 function saveFiles_(folder, files) {
   const out = {};
@@ -301,18 +452,34 @@ function notifyPanitia_(nomor, gel, d, folderUrl) {
     MailApp.sendEmail(email, '[PSB] Pendaftar baru ' + nomor + ' - ' + d.nama_lengkap,
       'Nomor: ' + nomor + '\nGelombang: ' + gel + '\nProgram: ' + d.program + '\nNama: ' + d.nama_lengkap +
       '\nAsal: ' + d.kabupaten + ', ' + d.provinsi + '\nWhatsApp: ' + d.wa + '\nBerkas: ' + folderUrl +
-      '\n\nSpreadsheet: ' + SpreadsheetApp.getActive().getUrl());
+      '\n\nSpreadsheet: ' + ss_().getUrl());
   } catch (err) { Logger.log('Email gagal: ' + err.message); }
 }
 
-function getRootFolder_() {
+function ss_() {
+  const id = PropertiesService.getScriptProperties().getProperty('ACTIVE_SS_ID');
+  return id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActive();
+}
+
+function getParentFolder_() {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('PARENT_FOLDER_ID');
+  if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
+  const f = DriveApp.createFolder('PSB Zubdatul Asrar');
+  props.setProperty('PARENT_FOLDER_ID', f.getId());
+  return f;
+}
+
+function getRootFolder_() { // folder berkas tahun ajaran aktif
   const props = PropertiesService.getScriptProperties();
   const id = props.getProperty('FOLDER_ID');
   if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
-  const f = DriveApp.createFolder('Berkas PSB Zubdatul Asrar');
+  const f = getParentFolder_().createFolder('Berkas PSB');
   props.setProperty('FOLDER_ID', f.getId());
   return f;
 }
+
+function now_() { return Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss'); }
 
 function headers_(sh) { return sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String); }
 
